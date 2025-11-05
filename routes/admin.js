@@ -245,6 +245,50 @@ router.post('/posts', authenticateToken, requireAdmin, async (req, res) => {
 });
 
 /**
+ * PUT /api/admin/posts/:slug - Cập nhật bài viết (admin only)
+ */
+router.put('/posts/:slug', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const { slug } = req.params;
+    const { title, newSlug, excerpt, content, image } = req.body;
+    
+    let posts = readPosts();
+    const postIndex = posts.findIndex(p => p.slug === slug);
+    
+    if (postIndex === -1) {
+      return res.status(404).json({ error: 'Không tìm thấy bài viết' });
+    }
+    
+    // Kiểm tra slug mới có bị trùng không (nếu đổi slug)
+    if (newSlug && newSlug !== slug) {
+      const existingPost = posts.find(p => p.slug === newSlug);
+      if (existingPost) {
+        return res.status(400).json({ error: 'Slug đã tồn tại' });
+      }
+    }
+    
+    // Cập nhật bài viết
+    const updatedPost = {
+      ...posts[postIndex],
+      title: title || posts[postIndex].title,
+      slug: newSlug || posts[postIndex].slug,
+      excerpt: excerpt !== undefined ? excerpt : posts[postIndex].excerpt,
+      content: content || posts[postIndex].content,
+      image: image !== undefined ? image : posts[postIndex].image,
+      updatedAt: new Date().toISOString()
+    };
+    
+    posts[postIndex] = updatedPost;
+    writePosts(posts);
+    
+    res.json({ success: true, post: updatedPost, message: 'Đã cập nhật bài viết' });
+  } catch (error) {
+    console.error('Update post error:', error);
+    res.status(500).json({ error: 'Lỗi cập nhật bài viết' });
+  }
+});
+
+/**
  * DELETE /api/admin/posts/:slug - Xóa bài viết vĩnh viễn (admin only)
  */
 router.delete('/posts/:slug', authenticateToken, requireAdmin, async (req, res) => {

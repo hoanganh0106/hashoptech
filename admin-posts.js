@@ -20,6 +20,8 @@
     const postForm = document.getElementById('postForm');
     const postImageInput = document.getElementById('postImageInput');
     const postImagePreview = document.getElementById('postImagePreview');
+    
+    let editingPostSlug = null; // Track which post is being edited
 
     async function loadPosts() {
       try {
@@ -86,6 +88,52 @@
         showNotification('❌ Lỗi cập nhật trạng thái', 'error');
       }
     }
+    
+    async function editPost(slug) {
+      try {
+        // Fetch post details
+        const res = await fetch(`${API}/posts/${slug}`);
+        const data = await res.json();
+        
+        if (data.success && data.post) {
+          const post = data.post;
+          
+          // Fill form with post data
+          document.getElementById('postTitle').value = post.title;
+          document.getElementById('postSlug').value = post.slug;
+          document.getElementById('postExcerpt').value = post.excerpt || '';
+          
+          // Set content in TinyMCE if available, otherwise in textarea
+          if (tinymce.get('postContent')) {
+            tinymce.get('postContent').setContent(post.content || '');
+          } else {
+            document.getElementById('postContent').value = post.content || '';
+          }
+          
+          // Show image preview if exists
+          if (post.image) {
+            postImagePreview.innerHTML = `<img src="${post.image}" style="max-width:200px; height:auto; border-radius:6px;">`;
+            uploadedImageUrl = post.image;
+          }
+          
+          // Set editing mode
+          editingPostSlug = slug;
+          
+          // Update form title and button
+          postFormContainer.querySelector('h3').textContent = '✏️ Sửa Bài Viết';
+          postForm.querySelector('button[type="submit"]').innerHTML = '<i class="fas fa-save"></i> Cập nhật bài viết';
+          
+          // Show form and scroll to it
+          postFormContainer.style.display = 'block';
+          window.scrollTo({ top: postFormContainer.offsetTop - 20, behavior: 'smooth' });
+        } else {
+          showNotification('❌ Không tìm thấy bài viết', 'error');
+        }
+      } catch (err) {
+        console.error('Load post for edit error', err);
+        showNotification('❌ Lỗi tải bài viết', 'error');
+      }
+    }
 
     function renderPostsList(posts) {
       if (!posts || posts.length === 0) {
@@ -112,6 +160,9 @@
               <button class="btn ${p.hidden ? 'btn-primary' : 'btn-secondary'}" onclick="window.togglePostVisibility('${p.slug}', ${p.hidden})" style="font-size:0.85rem; padding:0.4rem 0.8rem;">
                 <i class="fas fa-${p.hidden ? 'eye' : 'eye-slash'}"></i> ${p.hidden ? 'Hiện' : 'Ẩn'}
               </button>
+              <button class="btn btn-primary" onclick="window.editPost('${p.slug}');" style="font-size:0.85rem; padding:0.4rem 0.8rem;">
+                <i class="fas fa-edit"></i> Sửa
+              </button>
               <button class="btn" onclick="window.deletePost('${p.slug}', '${p.title.replace(/'/g, "\\'")}');" style="font-size:0.85rem; padding:0.4rem 0.8rem; background:#ef4444; color:white;">
                 <i class="fas fa-trash"></i> Xóa
               </button>
@@ -124,15 +175,37 @@
     // Expose functions to global scope for onclick handlers
     window.deletePost = deletePost;
     window.togglePostVisibility = toggleVisibility;
+    window.editPost = editPost;
 
     btnAddPost.addEventListener('click', () => {
+      // Reset form for new post
+      editingPostSlug = null;
+      postForm.reset();
+      postImagePreview.innerHTML = '';
+      uploadedImageUrl = '';
+      
+      if (tinymce.get('postContent')) {
+        tinymce.get('postContent').setContent('');
+      }
+      
+      // Update form title and button
+      postFormContainer.querySelector('h3').textContent = '➕ Thêm Bài Viết Mới';
+      postForm.querySelector('button[type="submit"]').innerHTML = '<i class="fas fa-plus"></i> Tạo bài viết';
+      
       postFormContainer.style.display = 'block';
       window.scrollTo({ top: postFormContainer.offsetTop - 20, behavior: 'smooth' });
     });
 
     document.getElementById('btnCancelPost').addEventListener('click', () => {
+      editingPostSlug = null;
       postForm.reset();
       postImagePreview.innerHTML = '';
+      uploadedImageUrl = '';
+      
+      if (tinymce.get('postContent')) {
+        tinymce.get('postContent').setContent('');
+      }
+      
       postFormContainer.style.display = 'none';
     });
 
@@ -182,21 +255,47 @@
         return;
       }
 
-      const payload = { title, slug, excerpt, content, image: uploadedImageUrl };
+      const payload = { 
+        title, 
+        newSlug: slug, // Use newSlug for update
+        excerpt, 
+        content, 
+        image: uploadedImageUrl 
+      };
 
       try {
-        const res = await fetch(`${API}/admin/posts`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + token
-          },
-          body: JSON.stringify(payload)
-        });
+        let res;
+        if (editingPostSlug) {
+          // Update existing post
+          res = await fetch(`${API}/admin/posts/${editingPostSlug}`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + token
+            },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          // Create new post
+          payload.slug = slug; // Use slug (not newSlug) for create
+          delete payload.newSlug;
+          
+          res = await fetch(`${API}/admin/posts`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + token
+            },
+            body: JSON.stringify(payload)
+          });
+        }
 
         const data = await res.json();
         if (data.success) {
-          showNotification('✅ Đã tạo bài viết', 'success');
+          showNotification(editingPostSlug ? '✅ Đã cập nhật bài viết' : '✅ Đã tạo bài viết', 'success');
+          
+          // Reset form
+          editingPostSlug = null;
           postForm.reset();
           postImagePreview.innerHTML = '';
           uploadedImageUrl = '';
@@ -209,11 +308,11 @@
           
           loadPosts();
         } else {
-          showNotification('❌ Lỗi: ' + (data.error || 'Không thể tạo bài'), 'error');
+          showNotification('❌ Lỗi: ' + (data.error || 'Không thể lưu bài'), 'error');
         }
       } catch (err) {
-        console.error('Create post error', err);
-        showNotification('❌ Lỗi tạo bài viết', 'error');
+        console.error('Save post error', err);
+        showNotification('❌ Lỗi lưu bài viết', 'error');
       }
     });
 
