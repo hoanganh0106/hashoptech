@@ -151,21 +151,30 @@
         
         function normalizeImageUrl(src) {
             if (!src) return '';
-            if (src.startsWith('http') || src.startsWith('/')) return src;
-            // Assume stored filename under uploads/posts
-            return '/uploads/posts/' + src.replace(/^\/+/, '');
+            const s0 = String(src).trim();
+            // Keep absolute http(s) or protocol-relative and data URIs
+            if (/^(https?:)?\/\//i.test(s0) || s0.startsWith('data:')) return s0;
+            // Already absolute uploads path
+            if (s0.startsWith('/uploads/posts/')) return s0;
+            // If starts without leading slash but already under uploads/posts
+            if (s0.startsWith('uploads/posts/')) {
+                const tail = s0.replace(/^uploads\/posts\//, '');
+                return '/uploads/posts/' + tail;
+            }
+            // Generic relative filename or path -> force single uploads prefix
+            const tail = s0.replace(/^\/+/, '');
+            return '/uploads/posts/' + tail;
         }
 
         function normalizePostContent(html) {
             try {
                 const wrapper = document.createElement('div');
                 wrapper.innerHTML = html || '';
-                // Fix relative image URLs
+                // Fix image URLs (idempotent)
                 wrapper.querySelectorAll('img').forEach(img => {
                     const src = img.getAttribute('src') || '';
-                    if (src && !(src.startsWith('http') || src.startsWith('/') || src.startsWith('data:'))) {
-                        img.setAttribute('src', '/uploads/posts/' + src.replace(/^\/+/, ''));
-                    }
+                    const fixed = normalizeImageUrl(src);
+                    if (fixed && fixed !== src) img.setAttribute('src', fixed);
                     img.style.maxWidth = '100%';
                     img.style.height = 'auto';
                     img.style.borderRadius = '8px';
