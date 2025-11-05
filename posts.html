@@ -70,11 +70,11 @@
                     <span>HoangAnh</span>
                 </div>
                 <nav class="nav-menu">
-                    <a href="/#home" class="nav-link">Trang chủ</a>
-                    <a href="/#products" class="nav-link">Sản phẩm</a>
+                    <a href="/" class="nav-link">Trang chủ</a>
+                    <a href="/?scrollTo=products" class="nav-link">Sản phẩm</a>
                     <a href="/post" class="nav-link active">Bài viết</a>
-                    <a href="/#about" class="nav-link">Giới thiệu</a>
-                    <a href="/#contact" class="nav-link">Liên hệ</a>
+                    <a href="/?scrollTo=about" class="nav-link">Giới thiệu</a>
+                    <a href="/?scrollTo=contact" class="nav-link">Liên hệ</a>
                 </nav>
                 <div style="display: flex; align-items: center; gap: 1rem;">
                     <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Chế độ tối">
@@ -115,7 +115,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20250105-2"></script>
+    <script src="script.js?v=20250106-1"></script>
     <script>
         // Posts page functionality
         // API_BASE is already defined in script.js
@@ -159,7 +159,7 @@
                 
                 return `
                 <div class="post-item" style="border-bottom: 1px solid #e2e8f0; padding: 1rem 0; display: flex; gap: 1rem; align-items: center; cursor: pointer; transition: background 0.2s;" 
-                     onclick="viewPost('${post.slug}')"
+                     onclick="window.location.href='/post/${post.slug}'"
                      onmouseover="this.style.background='#f8fafc'" 
                      onmouseout="this.style.background='transparent'">
                     ${post.image ? `
@@ -202,6 +202,9 @@
                 if (data.success && data.post) {
                     const post = data.post;
                     
+                    // Update URL without reload
+                    window.history.pushState({slug: post.slug}, post.title, `/post/${post.slug}`);
+                    
                     // Format date
                     const date = new Date(post.date);
                     const formattedDate = date.toLocaleDateString('vi-VN', {
@@ -237,15 +240,28 @@
             }
         }
         
-        // Check if viewing a specific post
-        const urlParams = new URLSearchParams(window.location.search);
-        const postSlug = urlParams.get('post');
+        // Check if viewing a specific post from URL path
+        const pathParts = window.location.pathname.split('/').filter(p => p);
+        // pathParts = ['post', 'slug'] or just ['post']
         
-        if (postSlug) {
+        if (pathParts.length >= 2 && pathParts[0] === 'post') {
+            const postSlug = pathParts[1];
             viewPost(postSlug);
         } else {
             loadPosts();
         }
+        
+        // Handle browser back/forward
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.slug) {
+                viewPost(event.state.slug);
+            } else {
+                // Back to list
+                document.getElementById('postsContainer').style.display = 'block';
+                document.getElementById('postDetail').style.display = 'none';
+                loadPosts();
+            }
+        });
     </script>
 </body>
 </html>

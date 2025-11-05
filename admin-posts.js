@@ -157,7 +157,7 @@
             <h4 style="margin:0 0 4px 0">${p.title}${hiddenBadge}</h4>
             <p style="margin:0; color:#666; font-size:0.9rem">${p.excerpt || ''}</p>
             <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;">
-              <a class="btn btn-secondary" href="/posts.html?post=${encodeURIComponent(p.slug)}" target="_blank" style="font-size:0.85rem; padding:0.4rem 0.8rem;">
+              <a class="btn btn-secondary" href="/post/${encodeURIComponent(p.slug)}" target="_blank" style="font-size:0.85rem; padding:0.4rem 0.8rem;">
                 <i class="fas fa-eye"></i> Xem
               </a>
               <button class="btn ${p.hidden ? 'btn-primary' : 'btn-secondary'}" onclick="window.togglePostVisibility('${p.slug}', ${p.hidden})" style="font-size:0.85rem; padding:0.4rem 0.8rem;">

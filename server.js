@@ -126,6 +126,11 @@ app.get('/post', (req, res) => {
   res.sendFile(path.join(__dirname, 'posts.html'));
 });
 
+// Posts page with slug - serve posts.html at /post/:slug
+app.get('/post/:slug', (req, res) => {
+  res.sendFile(path.join(__dirname, 'posts.html'));
+});
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Error:', err);

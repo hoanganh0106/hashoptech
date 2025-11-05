@@ -218,7 +218,17 @@ router.post('/posts', authenticateToken, requireAdmin, async (req, res) => {
     if (!title || !content) return res.status(400).json({ error: 'Thiếu title hoặc content' });
 
     const posts = readPosts();
-    const finalSlug = slug && slug.trim() !== '' ? slug.trim() : title.toLowerCase().replace(/[^a-z0-9\-]+/g, '-').replace(/^-|-$/g, '');
+    
+    // Auto-generate slug with better Vietnamese support
+    let finalSlug = slug && slug.trim() !== '' ? slug.trim() : 
+      title
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // Remove accents
+        .replace(/đ/g, 'd').replace(/Đ/g, 'd') // Handle đ/Đ
+        .replace(/[^a-z0-9\s-]/g, '') // Remove special chars
+        .replace(/\s+/g, '-') // Replace spaces with -
+        .replace(/-+/g, '-') // Replace multiple - with single -
+        .replace(/^-|-$/g, ''); // Remove leading/trailing -
 
     if (posts.find(p => p.slug === finalSlug)) {
       return res.status(400).json({ error: 'Slug đã tồn tại. Vui lòng chọn slug khác' });

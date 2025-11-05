@@ -17,11 +17,11 @@
                     <span>HoangAnh</span>
                 </div>
                 <nav class="nav-menu">
-                    <a href="#home" class="nav-link active">Trang chủ</a>
-                    <a href="#products" class="nav-link">Sản phẩm</a>
+                    <a href="/" class="nav-link active" data-scroll-to="home">Trang chủ</a>
+                    <a href="/" class="nav-link" data-scroll-to="products">Sản phẩm</a>
                     <a href="/post" class="nav-link">Bài viết</a>
-                    <a href="#about" class="nav-link">Giới thiệu</a>
-                    <a href="#contact" class="nav-link">Liên hệ</a>
+                    <a href="/" class="nav-link" data-scroll-to="about">Giới thiệu</a>
+                    <a href="/" class="nav-link" data-scroll-to="contact">Liên hệ</a>
                 </nav>
                 <div style="display: flex; align-items: center; gap: 1rem;">
                     <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Chế độ tối">
@@ -56,7 +56,7 @@
             <div class="hero-content">
                 <h1 class="hero-title">Mua Bán Tài Khoản Uy Tín</h1>
                 <p class="hero-subtitle">Cung cấp các loại tài khoản chất lượng cao với giá tốt nhất</p>
-                <a href="#products" class="btn btn-primary">Xem sản phẩm</a>
+                <button class="btn btn-primary" onclick="scrollToSection('products')">Xem sản phẩm</button>
             </div>
         </div>
     </section>
@@ -250,7 +250,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=20250105-2"></script>
+    <script src="script.js?v=20250106-1"></script>
 </body>
 </html>
 

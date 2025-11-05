@@ -48,6 +48,45 @@ function initDarkMode() {
     }
 }
 
+/* ============================= */
+/* SMOOTH SCROLL NAVIGATION */
+/* ============================= */
+
+/**
+ * Scroll to section without changing URL
+ */
+function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (section) {
+        const headerOffset = 80; // Height of fixed header
+        const elementPosition = section.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+        });
+        
+        // Update active nav link
+        updateActiveNavLink(sectionId);
+    }
+}
+
+/**
+ * Update active nav link
+ */
+function updateActiveNavLink(activeSection) {
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-scroll-to') === activeSection) {
+            link.classList.add('active');
+        }
+    });
+}
+
+// Expose to global scope
+window.scrollToSection = scrollToSection;
+
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🚀 DOM loaded, initializing...');
@@ -55,6 +94,18 @@ document.addEventListener('DOMContentLoaded', () => {
     loadProducts();
     updateCartUI();
     setupEventListeners();
+    
+    // Handle scrollTo query parameter (e.g., /?scrollTo=products)
+    const urlParams = new URLSearchParams(window.location.search);
+    const scrollTo = urlParams.get('scrollTo');
+    if (scrollTo) {
+        // Remove query param from URL
+        window.history.replaceState({}, '', '/');
+        // Scroll to section after a short delay to ensure page is loaded
+        setTimeout(() => {
+            scrollToSection(scrollTo);
+        }, 500);
+    }
 });
 
 // Load Products from API
@@ -828,20 +879,12 @@ function setupEventListeners() {
         }
     };
 
-    // Smooth scroll for navigation
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
+    // Smooth scroll for navigation with data-scroll-to attribute
+    document.querySelectorAll('.nav-link[data-scroll-to]').forEach(link => {
+        link.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-                
-                // Update active nav link
-                document.querySelectorAll('.nav-link').forEach(link => {
-                    link.classList.remove('active');
-                });
-                this.classList.add('active');
-            }
+            const sectionId = this.getAttribute('data-scroll-to');
+            scrollToSection(sectionId);
         });
     });
 }
