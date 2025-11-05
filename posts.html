@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bài viết - HaShopTech</title>
-    <link rel="stylesheet" href="style.css?v=20251106-1">
+    <base href="/">
+    <link rel="stylesheet" href="/style.css?v=20251106-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .posts-list {
@@ -115,7 +116,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20250106-1"></script>
+    <script src="/script.js?v=20250106-1"></script>
     <script>
         // Posts page functionality - wait for script.js to load
         
@@ -148,6 +149,39 @@
             }
         }
         
+        function normalizeImageUrl(src) {
+            if (!src) return '';
+            if (src.startsWith('http') || src.startsWith('/')) return src;
+            // Assume stored filename under uploads/posts
+            return '/uploads/posts/' + src.replace(/^\/+/, '');
+        }
+
+        function normalizePostContent(html) {
+            try {
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html || '';
+                // Fix relative image URLs
+                wrapper.querySelectorAll('img').forEach(img => {
+                    const src = img.getAttribute('src') || '';
+                    if (src && !(src.startsWith('http') || src.startsWith('/') || src.startsWith('data:'))) {
+                        img.setAttribute('src', '/uploads/posts/' + src.replace(/^\/+/, ''));
+                    }
+                    img.style.maxWidth = '100%';
+                    img.style.height = 'auto';
+                    img.style.borderRadius = '8px';
+                });
+                // Make iframes/videos responsive
+                wrapper.querySelectorAll('iframe, video').forEach(el => {
+                    el.style.maxWidth = '100%';
+                    el.style.width = '100%';
+                    el.style.borderRadius = '8px';
+                });
+                return wrapper.innerHTML;
+            } catch (e) {
+                return html || '';
+            }
+        }
+
         function renderPostsList(posts) {
             const html = posts.map(post => {
                 // Format date to Vietnamese format
@@ -157,15 +191,16 @@
                     month: '2-digit',
                     year: 'numeric'
                 });
+                const imageUrl = normalizeImageUrl(post.image);
                 
                 return `
                 <div class="post-item" style="border-bottom: 1px solid #e2e8f0; padding: 1rem 0; display: flex; gap: 1rem; align-items: center; cursor: pointer; transition: background 0.2s;" 
                      onclick="window.location.href='/post/${post.slug}'"
                      onmouseover="this.style.background='#f8fafc'" 
                      onmouseout="this.style.background='transparent'">
-                    ${post.image ? `
+                    ${imageUrl ? `
                         <div style="flex: 0 0 120px; width: 120px; height: 80px; overflow: hidden; border-radius: 8px; background: #f1f5f9;">
-                            <img src="${post.image}" alt="${post.title}" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="${imageUrl}" alt="${post.title}" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                     ` : `
                         <div style="flex: 0 0 120px; width: 120px; height: 80px; border-radius: 8px; background: #f1f5f9; display: flex; align-items: center; justify-content: center;">
@@ -215,19 +250,21 @@
                         month: '2-digit',
                         year: 'numeric'
                     });
+                    const topImageUrl = normalizeImageUrl(post.image);
+                    const contentHTML = normalizePostContent(post.content);
                     
                     document.getElementById('postsContainer').style.display = 'none';
                     document.getElementById('postDetail').style.display = 'block';
                     
                     document.getElementById('postContent').innerHTML = `
                         <div class="post-detail-container">
-                            ${post.image ? `<img src="${post.image}" alt="${post.title}" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem;">` : ''}
+                            ${topImageUrl ? `<img src="${topImageUrl}" alt="${post.title}" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem;">` : ''}
                             <h1 style="margin: 0 0 0.75rem 0; font-size: 2rem; line-height: 1.3;">${post.title}</h1>
                             <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0;">
                                 <i class="fas fa-calendar-alt"></i> ${formattedDate}
                             </p>
                             <div class="post-content" style="line-height: 1.8; color: #334155; font-size: 1.05rem;">
-                                ${post.content}
+                                ${contentHTML}
                             </div>
                         </div>
                     `;
