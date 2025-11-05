@@ -117,13 +117,14 @@
 
     <script src="script.js?v=20250106-1"></script>
     <script>
-        // Posts page functionality
-        // API_BASE is already defined in script.js
+        // Posts page functionality - wait for script.js to load
         
         async function loadPosts() {
             try {
-                console.log('Fetching posts from:', `${API_BASE}/posts`);
-                const res = await fetch(`${API_BASE}/posts`);
+                // API_BASE is defined in script.js
+                const apiBase = window.API_BASE || (window.location.origin + '/api');
+                console.log('Fetching posts from:', `${apiBase}/posts`);
+                const res = await fetch(`${apiBase}/posts`);
                 console.log('Response status:', res.status);
                 const data = await res.json();
                 console.log('Posts data:', data);
@@ -240,28 +241,30 @@
             }
         }
         
-        // Check if viewing a specific post from URL path
-        const pathParts = window.location.pathname.split('/').filter(p => p);
-        // pathParts = ['post', 'slug'] or just ['post']
-        
-        if (pathParts.length >= 2 && pathParts[0] === 'post') {
-            const postSlug = pathParts[1];
-            viewPost(postSlug);
-        } else {
-            loadPosts();
-        }
-        
-        // Handle browser back/forward
-        window.addEventListener('popstate', (event) => {
-            if (event.state && event.state.slug) {
-                viewPost(event.state.slug);
+        // Initialize when DOM is ready and script.js is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if viewing a specific post from URL path
+            const pathParts = window.location.pathname.split('/').filter(p => p);
+            // pathParts = ['post', 'slug'] or just ['post']
+            
+            if (pathParts.length >= 2 && pathParts[0] === 'post') {
+                const postSlug = pathParts[1];
+                viewPost(postSlug);
             } else {
-                // Back to list
-                document.getElementById('postsContainer').style.display = 'block';
-                document.getElementById('postDetail').style.display = 'none';
                 loadPosts();
             }
+            
+            // Handle browser back/forward
+            window.addEventListener('popstate', (event) => {
+                if (event.state && event.state.slug) {
+                    viewPost(event.state.slug);
+                } else {
+                    // Back to list
+                    document.getElementById('postsContainer').style.display = 'block';
+                    document.getElementById('postDetail').style.display = 'none';
+                    loadPosts();
+                }
+            });
         });
-    </script>
 </body>
 </html>
