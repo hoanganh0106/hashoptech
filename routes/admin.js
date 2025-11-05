@@ -10,6 +10,26 @@ const path = require('path');
 
 const postsFile = path.join(__dirname, '..', 'data', 'posts.json');
 
+// Helper function to generate slug from Vietnamese text
+function generateSlug(text) {
+  return text
+    .toLowerCase()
+    .trim()
+    // Convert Vietnamese characters
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // Remove diacritics
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'd')
+    // Remove special characters except spaces and hyphens
+    .replace(/[^\w\s-]/g, '')
+    // Replace spaces with hyphens
+    .replace(/\s+/g, '-')
+    // Replace multiple hyphens with single hyphen
+    .replace(/-+/g, '-')
+    // Remove leading/trailing hyphens
+    .replace(/^-+|-+$/g, '');
+}
+
 function readPosts() {
   if (!fs.existsSync(postsFile)) return [];
   try {
@@ -219,19 +239,23 @@ router.post('/posts', authenticateToken, requireAdmin, async (req, res) => {
 
     const posts = readPosts();
     
-    // Auto-generate slug with better Vietnamese support
-    let finalSlug = slug && slug.trim() !== '' ? slug.trim() : 
-      title
-        .toLowerCase()
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // Remove accents
-        .replace(/đ/g, 'd').replace(/Đ/g, 'd') // Handle đ/Đ
-        .replace(/[^a-z0-9\s-]/g, '') // Remove special chars
-        .replace(/\s+/g, '-') // Replace spaces with -
-        .replace(/-+/g, '-') // Replace multiple - with single -
-        .replace(/^-|-$/g, ''); // Remove leading/trailing -
+    // Auto-generate slug from title if not provided
+    let finalSlug = slug && slug.trim() !== '' ? generateSlug(slug.trim()) : generateSlug(title);
+    
+    console.log('📝 Creating post with title:', title);
+    console.log('🔗 Generated slug:', finalSlug);
 
+    // Check if slug already exists
     if (posts.find(p => p.slug === finalSlug)) {
-      return res.status(400).json({ error: 'Slug đã tồn tại. Vui lòng chọn slug khác' });
+      // If slug exists, append a number
+      let counter = 1;
+      let newSlug = `${finalSlug}-${counter}`;
+      while (posts.find(p => p.slug === newSlug)) {
+        counter++;
+        newSlug = `${finalSlug}-${counter}`;
+      }
+      finalSlug = newSlug;
+      console.log('⚠️ Slug existed, using:', finalSlug);
     }
 
     const newPost = {
@@ -269,9 +293,13 @@ router.put('/posts/:slug', authenticateToken, requireAdmin, async (req, res) => 
       return res.status(404).json({ error: 'Không tìm thấy bài viết' });
     }
     
-    // Kiểm tra slug mới có bị trùng không (nếu đổi slug)
-    if (newSlug && newSlug !== slug) {
-      const existingPost = posts.find(p => p.slug === newSlug);
+    // Generate clean slug if newSlug is provided
+    let finalSlug = slug; // Keep old slug by default
+    if (newSlug && newSlug.trim() !== '' && newSlug !== slug) {
+      finalSlug = generateSlug(newSlug.trim());
+      
+      // Check if new slug already exists
+      const existingPost = posts.find(p => p.slug === finalSlug && p.slug !== slug);
       if (existingPost) {
         return res.status(400).json({ error: 'Slug đã tồn tại' });
       }
@@ -281,7 +309,7 @@ router.put('/posts/:slug', authenticateToken, requireAdmin, async (req, res) => 
     const updatedPost = {
       ...posts[postIndex],
       title: title || posts[postIndex].title,
-      slug: newSlug || posts[postIndex].slug,
+      slug: finalSlug, // Use the finalSlug (cleaned or old)
       excerpt: excerpt !== undefined ? excerpt : posts[postIndex].excerpt,
       content: content || posts[postIndex].content,
       image: image !== undefined ? image : posts[postIndex].image,

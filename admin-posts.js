@@ -91,20 +91,31 @@
     
     async function editPost(slug) {
       try {
-        // Fetch post details
-        const res = await fetch(`${API}/posts/${slug}`);
+        console.log('📝 Editing post with slug:', slug);
+        
+        // Fetch post details from ADMIN endpoint to get all data including hidden posts
+        const res = await fetch(`${API}/admin/posts/all`, {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
         const data = await res.json();
         
-        if (data.success && data.post) {
-          const post = data.post;
+        if (data.success && data.posts) {
+          const post = data.posts.find(p => p.slug === slug);
+          
+          if (!post) {
+            showNotification('❌ Không tìm thấy bài viết', 'error');
+            return;
+          }
+          
+          console.log('✅ Found post:', post);
           
           // Fill form with post data
-          document.getElementById('postTitle').value = post.title;
-          document.getElementById('postSlug').value = post.slug;
+          document.getElementById('postTitle').value = post.title || '';
+          document.getElementById('postSlug').value = post.slug || '';
           document.getElementById('postExcerpt').value = post.excerpt || '';
           
           // Set content in TinyMCE if available, otherwise in textarea
-          if (tinymce.get('postContent')) {
+          if (typeof tinymce !== 'undefined' && tinymce.get('postContent')) {
             tinymce.get('postContent').setContent(post.content || '');
           } else {
             document.getElementById('postContent').value = post.content || '';
@@ -114,6 +125,9 @@
           if (post.image) {
             postImagePreview.innerHTML = `<img src="${post.image}" style="max-width:200px; height:auto; border-radius:6px;">`;
             uploadedImageUrl = post.image;
+          } else {
+            postImagePreview.innerHTML = '';
+            uploadedImageUrl = '';
           }
           
           // Set editing mode
@@ -121,28 +135,32 @@
           
           // Update form title and button
           const formTitle = document.getElementById('postFormTitle');
-          console.log('Form title element:', formTitle); // Debug
+          console.log('📋 Form title element:', formTitle);
           if (formTitle) {
             formTitle.textContent = '✏️ Sửa Bài Viết';
           } else {
-            console.error('postFormTitle element not found!');
+            console.error('❌ postFormTitle element not found!');
           }
           
           const submitBtn = postForm.querySelector('button[type="submit"]');
-          console.log('Submit button:', submitBtn); // Debug
+          console.log('🔘 Submit button:', submitBtn);
           if (submitBtn) {
             submitBtn.textContent = 'Cập nhật bài viết';
           }
           
           // Show form and scroll to it
           postFormContainer.style.display = 'block';
-          window.scrollTo({ top: postFormContainer.offsetTop - 20, behavior: 'smooth' });
+          setTimeout(() => {
+            window.scrollTo({ top: postFormContainer.offsetTop - 20, behavior: 'smooth' });
+          }, 100);
+          
+          console.log('✅ Edit form ready');
         } else {
-          showNotification('❌ Không tìm thấy bài viết', 'error');
+          showNotification('❌ Không thể tải danh sách bài viết', 'error');
         }
       } catch (err) {
-        console.error('Load post for edit error', err);
-        showNotification('❌ Lỗi tải bài viết', 'error');
+        console.error('❌ Load post for edit error:', err);
+        showNotification('❌ Lỗi tải bài viết: ' + err.message, 'error');
       }
     }
 
