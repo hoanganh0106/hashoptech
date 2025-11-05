@@ -121,6 +121,11 @@ app.get('/thank-you', (req, res) => {
   res.sendFile(path.join(__dirname, 'thank-you.html'));
 });
 
+// Posts page route - serve posts.html at /post
+app.get('/post', (req, res) => {
+  res.sendFile(path.join(__dirname, 'posts.html'));
+});
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Error:', err);
