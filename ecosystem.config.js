@@ -9,7 +9,11 @@ module.exports = {
       max_memory_restart: '1G',
       env: {
         NODE_ENV: 'production',
-        PORT: 3001
+        PORT: 3001,
+        // Lưu bài viết ngoài repo để tránh mất khi git reset
+        // Tạo thư mục trước trên server: /home/ubuntu/hashoptech_data
+        // và đảm bảo quyền ghi cho user chạy PM2
+        POSTS_FILE: '/home/ubuntu/hashoptech_data/posts.json'
       },
       error_file: './logs/err.log',
       out_file: './logs/out.log',

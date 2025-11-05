@@ -5,10 +5,7 @@ const jwt = require('jsonwebtoken');
 const config = require('../config');
 const { authenticateToken, requireAdmin } = require('../middleware/auth');
 const uploadPosts = require('../middleware/uploadPosts');
-const fs = require('fs');
-const path = require('path');
-
-const postsFile = path.join(__dirname, '..', 'data', 'posts.json');
+const { readPosts, writePosts } = require('../services/postsStore');
 
 // Helper function to generate slug from Vietnamese text
 function generateSlug(text) {
@@ -30,22 +27,7 @@ function generateSlug(text) {
     .replace(/^-+|-+$/g, '');
 }
 
-function readPosts() {
-  if (!fs.existsSync(postsFile)) return [];
-  try {
-    const raw = fs.readFileSync(postsFile, 'utf8');
-    return JSON.parse(raw || '[]');
-  } catch (err) {
-    console.error('Error reading posts.json', err);
-    return [];
-  }
-}
-
-function writePosts(posts) {
-  const dir = path.dirname(postsFile);
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(postsFile, JSON.stringify(posts, null, 2), 'utf8');
-}
+// readPosts and writePosts are provided by postsStore
 
 // Import Models
 const User = require('../models/User');

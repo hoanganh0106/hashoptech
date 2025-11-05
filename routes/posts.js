@@ -1,21 +1,7 @@
 // Public Posts Routes (static JSON-backed)
 const express = require('express');
 const router = express.Router();
-const fs = require('fs');
-const path = require('path');
-
-const postsFile = path.join(__dirname, '..', 'data', 'posts.json');
-
-function readPosts() {
-  if (!fs.existsSync(postsFile)) return [];
-  try {
-    const raw = fs.readFileSync(postsFile, 'utf8');
-    return JSON.parse(raw || '[]');
-  } catch (err) {
-    console.error('Error reading posts.json', err);
-    return [];
-  }
-}
+const { readPosts } = require('../services/postsStore');
 
 // GET /api/posts - danh sách public (chỉ hiển thị bài không bị ẩn)
 router.get('/', (req, res) => {
