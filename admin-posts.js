@@ -112,7 +112,7 @@
               <button class="btn ${p.hidden ? 'btn-primary' : 'btn-secondary'}" onclick="window.togglePostVisibility('${p.slug}', ${p.hidden})" style="font-size:0.85rem; padding:0.4rem 0.8rem;">
                 <i class="fas fa-${p.hidden ? 'eye' : 'eye-slash'}"></i> ${p.hidden ? 'Hiện' : 'Ẩn'}
               </button>
-              <button class="btn" onclick="window.deletePost('${p.slug}', '${p.title.replace(/'/g, "\\'")}'" style="font-size:0.85rem; padding:0.4rem 0.8rem; background:#ef4444; color:white;">
+              <button class="btn" onclick="window.deletePost('${p.slug}', '${p.title.replace(/'/g, "\\'")}');" style="font-size:0.85rem; padding:0.4rem 0.8rem; background:#ef4444; color:white;">
                 <i class="fas fa-trash"></i> Xóa
               </button>
             </div>
