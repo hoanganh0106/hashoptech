@@ -5,6 +5,7 @@ const { authenticateToken, requireAdmin } = require('../middleware/auth');
 const telegramService = require('../services/telegram');
 const sepayService = require('../services/sepay');
 const emailService = require('../services/email');
+const { postsFile, readPosts } = require('../services/postsStore');
 
 /**
  * POST /api/test/telegram - Test Telegram connection
@@ -183,6 +184,25 @@ router.get('/telegram-chat-id', (req, res) => {
 });
 
 module.exports = router;
+
+/**
+ * GET /api/test/posts-path - Kiểm tra đường dẫn lưu bài viết hiện tại
+ * Trả về: đường dẫn file, có tồn tại không, số bài viết đang có
+ */
+router.get('/posts-path', async (req, res) => {
+  try {
+    const fs = require('fs');
+    const exists = fs.existsSync(postsFile);
+    let count = 0;
+    if (exists) {
+      const posts = readPosts();
+      if (Array.isArray(posts)) count = posts.length;
+    }
+    res.json({ success: true, postsFile, exists, count });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
 
 
 
