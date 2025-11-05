@@ -30,6 +30,9 @@ function toggleDarkMode() {
     localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
 }
 
+// Expose toggleDarkMode to global scope for onclick handler
+window.toggleDarkMode = toggleDarkMode;
+
 /**
  * Initialize dark mode from localStorage
  */

@@ -80,6 +80,7 @@ body {
     color: var(--text-color);
     background-color: var(--light-color);
     overflow-x: hidden; /* Prevent horizontal scroll */
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .container {
