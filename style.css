@@ -1970,3 +1970,153 @@ body.dark .product-image img {
     opacity: 0.95;
 }
 
+/* ============================= */
+/* BLOG POST STYLES              */
+/* ============================= */
+
+/* Post list container */
+.posts-list {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Post detail container */
+.post-detail-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Dark mode for post detail */
+body.dark .post-detail-container {
+    background: #0f172a;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.post-detail-container h1,
+.post-detail-container h2,
+.post-detail-container h3,
+.post-detail-container h4 {
+    color: var(--dark-color);
+}
+
+body.dark .post-detail-container h1,
+body.dark .post-detail-container h2,
+body.dark .post-detail-container h3,
+body.dark .post-detail-container h4 {
+    color: #e2e8f0;
+}
+
+/* Rich content */
+.post-content {
+    color: #334155;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+body.dark .post-content {
+    color: #cbd5e1;
+}
+
+.post-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 1rem 0;
+}
+
+.post-content iframe,
+.post-content video {
+    max-width: 100%;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.post-content p {
+    margin: 1rem 0;
+}
+
+.post-content h1 { font-size: 2rem; margin: 1.5rem 0 1rem; }
+.post-content h2 { font-size: 1.6rem; margin: 1.25rem 0 0.75rem; }
+.post-content h3 { font-size: 1.3rem; margin: 1rem 0 0.5rem; }
+
+.post-content ul,
+.post-content ol {
+    padding-left: 1.25rem;
+    margin: 0.75rem 0;
+}
+
+.post-content li { margin: 0.25rem 0; }
+
+.post-content blockquote {
+    border-left: 4px solid #e2e8f0;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+body.dark .post-content blockquote {
+    border-left-color: #334155;
+    background: #0b1220;
+}
+
+.post-content pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 8px;
+    overflow: auto;
+    margin: 1rem 0;
+}
+
+body:not(.dark) .post-content pre {
+    background: #0b1220;
+    color: #e2e8f0;
+}
+
+.post-content code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    background: rgba(15, 23, 42, 0.9);
+    color: #e2e8f0;
+    padding: 0.2rem 0.35rem;
+    border-radius: 4px;
+}
+
+body:not(.dark) .post-content code {
+    background: #0b1220;
+    color: #e2e8f0;
+}
+
+.post-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.post-content th,
+.post-content td {
+    border: 1px solid #e2e8f0;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+
+body.dark .post-content th,
+body.dark .post-content td {
+    border-color: #334155;
+}
+
+.post-item {
+    transition: all 0.2s ease;
+}
+
+body.dark .post-item { border-bottom-color: #334155 !important; }
+body.dark .post-item:hover { background: #1e293b !important; }
+body.dark .post-item h3 { color: #60a5fa !important; }
+body.dark .post-item p { color: #94a3b8 !important; }
+
+
