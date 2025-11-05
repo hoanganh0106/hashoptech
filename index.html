@@ -14,17 +14,23 @@
             <div class="nav">
                 <div class="logo">
                     <i class="fas fa-user-shield"></i>
-                    <span>HaShopTech</span>
+                    <span>HoangAnh</span>
                 </div>
                 <nav class="nav-menu">
                     <a href="#home" class="nav-link active">Trang chủ</a>
                     <a href="#products" class="nav-link">Sản phẩm</a>
+                    <a href="posts.html" class="nav-link">Bài viết</a>
                     <a href="#about" class="nav-link">Giới thiệu</a>
                     <a href="#contact" class="nav-link">Liên hệ</a>
                 </nav>
-                <div class="cart-icon" onclick="toggleCart()">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span class="cart-count">0</span>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Chế độ tối">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
                 </div>
             </div>
             
@@ -54,6 +60,7 @@
             </div>
         </div>
     </section>
+
 
     <!-- Products Section -->
     <section class="products" id="products">

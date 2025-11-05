@@ -21,6 +21,7 @@ const productRoutes = require('./routes/products');
 const orderRoutes = require('./routes/orders');
 const webhookRoutes = require('./routes/webhook');
 const testRoutes = require('./routes/test');
+const postsRoutes = require('./routes/posts');
 
 const app = express();
 
@@ -39,7 +40,23 @@ const limiter = rateLimit({
 
 // Middleware
 app.use(cors({
-  origin: config.frontendUrl,
+  origin: function(origin, callback) {
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+    
+    // Allow localhost and the configured frontend URL
+    const allowedOrigins = [
+      config.frontendUrl,
+      'http://localhost:3001',
+      'http://127.0.0.1:3001'
+    ];
+    
+    if (allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(null, true); // Allow all for now during development
+    }
+  },
   credentials: true
 }));
 app.use(bodyParser.json());
@@ -81,6 +98,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/webhook', webhookRoutes);
 app.use('/api/test', testRoutes);
+app.use('/api/posts', postsRoutes);
 
 // Sepay Webhook Route (match với URL đã cấu hình trên Sepay)
 app.use('/hooks', webhookRoutes);

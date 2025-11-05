@@ -17,6 +17,18 @@
     --sidebar-width: 250px;
 }
 
+/* Dark Theme Variables */
+body.dark {
+    --primary-color: #818cf8;
+    --secondary-color: #a78bfa;
+    --success-color: #34d399;
+    --danger-color: #f87171;
+    --warning-color: #fbbf24;
+    --dark-color: #f1f5f9;
+    --light-color: #0f172a;
+    --border-color: #334155;
+}
+
 html {
     font-size: 16px;
 }
@@ -1569,3 +1581,271 @@ input, textarea, select {
         font-size: 1.8rem;
     }
 }
+
+/* ============================= */
+/* DARK MODE ENHANCEMENTS */
+/* ============================= */
+
+/* Dark Mode Toggle in Admin Header */
+.dark-mode-toggle {
+    background: var(--light-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--dark-color);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dark-mode-toggle:hover {
+    background: var(--border-color);
+    transform: scale(1.05);
+}
+
+/* Dark Mode Admin Styles */
+body.dark .admin-sidebar {
+    background: #0f172a;
+    border-right-color: #334155;
+}
+
+body.dark .menu-item {
+    border-bottom-color: #334155;
+}
+
+body.dark .menu-item:hover {
+    background-color: #1e293b;
+}
+
+body.dark .menu-item.active {
+    background-color: var(--primary-color);
+}
+
+body.dark .admin-header {
+    background: #1e293b;
+    border-bottom-color: #334155;
+}
+
+body.dark .admin-content {
+    background: #0f172a;
+}
+
+body.dark .stat-card {
+    background: #1e293b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+body.dark .product-card-admin {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark .product-card-admin:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+body.dark .orders-table-container,
+body.dark .accounts-table-container {
+    background: #1e293b;
+}
+
+body.dark .orders-table thead,
+body.dark .accounts-table thead {
+    background: #0f172a;
+}
+
+body.dark .orders-table th,
+body.dark .orders-table td,
+body.dark .accounts-table th,
+body.dark .accounts-table td {
+    border-bottom-color: #334155;
+}
+
+body.dark .orders-table tbody tr:hover,
+body.dark .accounts-table tbody tr:hover {
+    background: #0f172a;
+}
+
+body.dark .modal-content {
+    background: #1e293b;
+    color: #cbd5e1;
+}
+
+body.dark .close-modal {
+    color: #94a3b8;
+}
+
+body.dark .close-modal:hover {
+    background: #0f172a;
+    color: #cbd5e1;
+}
+
+body.dark .settings-card {
+    background: #1e293b;
+}
+
+body.dark .settings-card code {
+    background-color: #0f172a;
+    color: #cbd5e1;
+}
+
+body.dark .form-group input,
+body.dark .form-group select,
+body.dark .form-group textarea,
+body.dark .form-input,
+body.dark .form-textarea {
+    background: #0f172a;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+body.dark .form-group input::placeholder,
+body.dark .form-group textarea::placeholder {
+    color: #64748b;
+}
+
+body.dark .search-container {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark .search-box {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+body.dark .search-box:focus-within {
+    border-color: var(--primary-color);
+    background: #0f172a;
+}
+
+body.dark .search-box input {
+    color: #cbd5e1;
+}
+
+body.dark .search-box input::placeholder {
+    color: #64748b;
+}
+
+body.dark .clear-search-btn {
+    background: #334155;
+}
+
+body.dark .clear-search-btn:hover {
+    background: #475569;
+}
+
+body.dark .no-results {
+    background: #1e293b;
+    color: #94a3b8;
+}
+
+body.dark .login-container {
+    background: #1e293b;
+    color: #cbd5e1;
+}
+
+body.dark .login-header p {
+    color: #94a3b8;
+}
+
+body.dark .crop-frame {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark .zoom-controls,
+body.dark .crop-preview {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark .zoom-btn {
+    background: #0f172a;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+body.dark .zoom-btn:hover {
+    background: #1e293b;
+}
+
+body.dark #zoomSlider {
+    background: #334155;
+}
+
+body.dark .crop-instructions {
+    background: #1e3a5f;
+    border-color: #2563eb;
+    color: #93c5fd;
+}
+
+body.dark .preview-container {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+body.dark .no-preview {
+    color: #94a3b8;
+}
+
+body.dark .mobile-backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Improve form controls visibility in dark mode */
+body.dark input,
+body.dark textarea,
+body.dark select,
+body.dark .form-input,
+body.dark .form-textarea {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder,
+body.dark .form-input::placeholder,
+body.dark .form-textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+/* File input button & text */
+body.dark input[type="file"] {
+    color: #cbd5e1;
+    background: transparent;
+}
+body.dark input[type="file"]::-webkit-file-upload-button {
+    background: #0f172a;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+}
+
+/* Select dropdown options */
+body.dark select, body.dark option {
+    background: #0f172a;
+    color: #cbd5e1;
+}
+
+/* Ensure labels remain readable */
+body.dark .form-group label {
+    color: #94a3b8 !important;
+}
+
+/* Form containers in dark mode */
+body.dark #postFormContainer,
+body.dark .modal-content {
+    background: #1e293b !important;
+}
+
+body.dark #postFormContainer {
+    border-color: #334155 !important;
+}
+

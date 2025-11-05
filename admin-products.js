@@ -24,11 +24,16 @@ let currentProductId = null;
 let productVariants = [];
 
 /**
- * Load products với variants
+ * Load products với variants (bao gồm cả sản phẩm ẩn cho admin)
  */
 async function loadProductsNew() {
     try {
-        const response = await fetch(`${getApiBase()}/products`);
+        const token = getAuthToken();
+        const response = await fetch(`${getApiBase()}/products/admin/all`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
         const data = await response.json();
 
         const grid = document.getElementById('productsList');
@@ -70,8 +75,12 @@ async function loadProductsNew() {
                                     ? `Từ ${formatPrice(minPrice)}`
                                     : formatPrice(minPrice);
                                 
+                                const hiddenBadge = !product.isActive ? '<span style="position:absolute; top:8px; right:8px; background:#ef4444; color:white; padding:4px 8px; border-radius:4px; font-size:0.75rem; font-weight:600;">ẨN</span>' : '';
+                                const hiddenStyle = !product.isActive ? 'opacity:0.6; border:2px solid #fca5a5;' : '';
+                                
                                 return `
-                                    <div class="product-card-admin">
+                                    <div class="product-card-admin" style="${hiddenStyle} position:relative;">
+                                        ${hiddenBadge}
                                         ${product.image_url ? `
                                             <img src="${product.image_url}" alt="${product.name}" style="width:100%; aspect-ratio:1; object-fit:${product.image_fit || 'contain'}; object-position:center;">
                                         ` : `
@@ -84,11 +93,16 @@ async function loadProductsNew() {
                                             <div class="product-stock">Kho: ${product.stock || 0}</div>
                                             <div class="product-footer">
                                                 <div class="product-price">${priceDisplay}</div>
-                                                <div class="product-actions">
-                                                    <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); editProductNew('${product.id}')">
-                                                        <i class="fas fa-edit"></i> Sửa
-                                                    </button>
-                                                    <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteProductNew('${product.id}', '${product.name}')">
+                                                <div class="product-actions" style="display:flex; flex-direction:column; gap:4px;">
+                                                    <div style="display:flex; gap:4px;">
+                                                        <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); editProductNew('${product.id}')" style="flex:1;">
+                                                            <i class="fas fa-edit"></i> Sửa
+                                                        </button>
+                                                        <button class="btn ${product.isActive ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="event.stopPropagation(); toggleProductVisibility('${product.id}', ${product.isActive})" style="flex:1;">
+                                                            <i class="fas fa-${product.isActive ? 'eye-slash' : 'eye'}"></i> ${product.isActive ? 'Ẩn' : 'Hiện'}
+                                                        </button>
+                                                    </div>
+                                                    <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteProductNew('${product.id}', '${product.name}')" style="width:100%;">
                                                         <i class="fas fa-trash"></i> Xóa
                                                     </button>
                                                 </div>
@@ -511,13 +525,13 @@ async function saveProduct(e) {
 }
 
 /**
- * Delete product
+ * Delete product (xóa vĩnh viễn)
  */
 async function deleteProductNew(id, name) {
-    if (!confirm(`Xóa sản phẩm "${name}"?`)) return;
+    if (!confirm(`⚠️ XÓA VĨNH VIỄN sản phẩm "${name}"?\n\nHành động này KHÔNG THỂ HOÀN TÁC!\nNếu chỉ muốn ẩn tạm thời, hãy dùng nút "Ẩn".`)) return;
 
     try {
-        const response = await fetch(`${getApiBase()}/products/${id}`, {
+        const response = await fetch(`${getApiBase()}/products/${id}?permanent=true`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${getAuthToken()}`
@@ -527,13 +541,39 @@ async function deleteProductNew(id, name) {
         const data = await response.json();
 
         if (data.success) {
-            showNotification('Đã xóa sản phẩm', 'success');
+            showNotification(data.message || 'Đã xóa sản phẩm vĩnh viễn', 'success');
             loadProductsNew();
         } else {
-            showNotification('Lỗi xóa: ' + data.error, 'error');
+            showNotification('Lỗi: ' + data.error, 'error');
         }
     } catch (error) {
         showNotification('Không thể xóa sản phẩm', 'error');
+    }
+}
+
+/**
+ * Toggle product visibility (ẩn/hiện)
+ */
+async function toggleProductVisibility(id, currentActive) {
+    try {
+        const response = await fetch(`${getApiBase()}/products/${id}/toggle-visibility`, {
+            method: 'PATCH',
+            headers: {
+                'Authorization': `Bearer ${getAuthToken()}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            showNotification(data.message || (currentActive ? 'Đã ẩn sản phẩm' : 'Đã hiện sản phẩm'), 'success');
+            loadProductsNew();
+        } else {
+            showNotification('Lỗi: ' + data.error, 'error');
+        }
+    } catch (error) {
+        console.error('Toggle visibility error:', error);
+        showNotification('Không thể cập nhật trạng thái', 'error');
     }
 }
 

@@ -9,6 +9,7 @@
     <title>Admin Panel - HaShopTech</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="admin-style.css?v=20250102-1">
+    <script src="/tinymce/js/tinymce/tinymce.min.js"></script>
 </head>
 <body>
     <!-- Login Page -->
@@ -47,6 +48,9 @@
                 <h1><i class="fas fa-tachometer-alt"></i> Admin Panel</h1>
             </div>
             <div class="header-right">
+                <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Chế độ tối">
+                    <i class="fas fa-moon"></i>
+                </button>
                 <span id="adminUsername" class="admin-name">Admin</span>
                 <button class="btn btn-warning" onclick="clearCache()" title="Xóa cache">
                     <i class="fas fa-refresh"></i>
@@ -65,6 +69,9 @@
                 </li>
                 <li class="menu-item" data-page="products">
                     <i class="fas fa-box"></i> Sản phẩm
+                </li>
+                <li class="menu-item" data-page="posts">
+                    <i class="fas fa-newspaper"></i> Bài viết
                 </li>
                 <li class="menu-item" data-page="orders">
                     <i class="fas fa-shopping-cart"></i> Đơn hàng
@@ -281,6 +288,50 @@
                     
                 </div>
             </div>
+
+            <!-- Posts Content -->
+            <div id="postsContent" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-newspaper"></i> Quản lý Bài viết</h2>
+                    <button id="btnAddPost" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Thêm bài viết
+                    </button>
+                </div>
+
+                <div id="postsManager" style="margin-top: 1.5rem;">
+                    <div id="postsList" style="margin-bottom: 2rem;"></div>
+
+                    <div id="postFormContainer" style="display: none; background: #fff; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        <form id="postForm">
+                            <div class="form-group">
+                                <label>Tiêu đề *</label>
+                                <input type="text" id="postTitle" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Slug (tùy chọn)</label>
+                                <input type="text" id="postSlug" class="form-input" placeholder="vi-du-slug">
+                            </div>
+                            <div class="form-group">
+                                <label>Tóm tắt</label>
+                                <textarea id="postExcerpt" class="form-textarea" rows="2"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Ảnh chính</label>
+                                <input type="file" id="postImageInput" accept="image/*">
+                                <div id="postImagePreview" style="margin-top: 0.5rem;"></div>
+                            </div>
+                            <div class="form-group">
+                                <label>Nội dung (HTML)</label>
+                                <textarea id="postContent" class="form-textarea" rows="8" placeholder="Bạn có thể dán HTML hoặc text ở đây"></textarea>
+                            </div>
+                            <div style="display:flex; gap:1rem;">
+                                <button class="btn btn-primary" type="submit">Lưu bài viết</button>
+                                <button class="btn btn-secondary" type="button" id="btnCancelPost">Hủy</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </main>
     </div>
 
@@ -337,6 +388,7 @@
 
     <script src="admin-products.js?v=20241227"></script>
     <script src="admin-script.js?v=20241227"></script>
+    <script src="admin-posts.js?v=20251104"></script>
     <script>
     // QUẢN LÝ KHO TÀI KHOẢN - SIÊU ĐƠN GIẢN
     let currentAccounts = [];

@@ -209,25 +209,112 @@ router.put('/:id', authenticateToken, requireAdmin, async (req, res) => {
 
 /**
  * DELETE /api/products/:id - Xóa sản phẩm (admin only)
+ * Query param: ?permanent=true để xóa vĩnh viễn
  */
 router.delete('/:id', authenticateToken, requireAdmin, async (req, res) => {
   try {
+    const { permanent } = req.query;
     const product = await Product.findById(req.params.id);
+    
     if (!product) {
       return res.status(404).json({ error: 'Không tìm thấy sản phẩm' });
     }
 
-    // Soft delete: chỉ đánh dấu là không active
-    product.isActive = false;
-    await product.save();
-
-    res.json({
-      success: true,
-      message: 'Đã xóa sản phẩm'
-    });
+    if (permanent === 'true') {
+      // Xóa vĩnh viễn
+      await Product.findByIdAndDelete(req.params.id);
+      res.json({
+        success: true,
+        message: 'Đã xóa sản phẩm vĩnh viễn'
+      });
+    } else {
+      // Soft delete: chỉ đánh dấu là không active
+      product.isActive = false;
+      await product.save();
+      res.json({
+        success: true,
+        message: 'Đã ẩn sản phẩm'
+      });
+    }
   } catch (error) {
     console.error('Delete product error:', error);
     res.status(500).json({ error: 'Lỗi xóa sản phẩm' });
+  }
+});
+
+/**
+ * PATCH /api/products/:id/toggle-visibility - Ẩn/hiện sản phẩm (admin only)
+ */
+router.patch('/:id/toggle-visibility', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+    
+    if (!product) {
+      return res.status(404).json({ error: 'Không tìm thấy sản phẩm' });
+    }
+    
+    product.isActive = !product.isActive;
+    await product.save();
+    
+    res.json({
+      success: true,
+      product: {
+        id: product._id.toString(),
+        name: product.name,
+        isActive: product.isActive
+      },
+      message: product.isActive ? 'Đã hiện sản phẩm' : 'Đã ẩn sản phẩm'
+    });
+  } catch (error) {
+    console.error('Toggle visibility error:', error);
+    res.status(500).json({ error: 'Lỗi cập nhật trạng thái' });
+  }
+});
+
+/**
+ * GET /api/products/admin/all - Lấy tất cả sản phẩm kể cả inactive (admin only)
+ */
+router.get('/admin/all', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const products = await Product.find({})
+      .sort({ createdAt: -1 })
+      .lean();
+
+    // Get stock count for each product
+    const productsWithStock = await Promise.all(products.map(async (product) => {
+      const stockCount = await Account.countDocuments({
+        productId: product._id.toString(),
+        status: 'available'
+      });
+
+      return {
+        id: product._id.toString(),
+        name: product.name,
+        description: product.description,
+        image_url: product.imageUrl,
+        image_fit: product.imageFit,
+        category: product.category,
+        icon: product.icon,
+        stock: stockCount,
+        isActive: product.isActive,
+        variants: product.variants.map(v => ({
+          id: v._id.toString(),
+          name: v.name,
+          description: v.description || '',
+          price: v.price,
+          stockType: v.stockType || 'available'
+        })),
+        created_at: product.createdAt
+      };
+    }));
+
+    res.json({
+      success: true,
+      products: productsWithStock
+    });
+  } catch (error) {
+    console.error('Get all products error:', error);
+    res.status(500).json({ error: 'Lỗi lấy danh sách sản phẩm' });
   }
 });
 

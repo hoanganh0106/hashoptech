@@ -1116,3 +1116,45 @@ function updateSearchStats(filteredCount, totalCount) {
         `;
     }
 }
+
+/* ============================= */
+/* DARK MODE FUNCTIONALITY */
+/* ============================= */
+
+/**
+ * Toggle dark mode
+ */
+function toggleDarkMode() {
+    const body = document.body;
+    const isDark = body.classList.toggle('dark');
+    
+    // Update icon
+    const icon = document.querySelector('.dark-mode-toggle i');
+    if (icon) {
+        icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+    }
+    
+    // Save preference
+    localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+}
+
+/**
+ * Initialize dark mode from localStorage
+ */
+function initDarkMode() {
+    const darkMode = localStorage.getItem('darkMode');
+    
+    if (darkMode === 'enabled') {
+        document.body.classList.add('dark');
+        const icon = document.querySelector('.dark-mode-toggle i');
+        if (icon) {
+            icon.className = 'fas fa-sun';
+        }
+    }
+}
+
+// Initialize dark mode on page load
+document.addEventListener('DOMContentLoaded', () => {
+    initDarkMode();
+});
+

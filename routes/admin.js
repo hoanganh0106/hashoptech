@@ -4,6 +4,28 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const config = require('../config');
 const { authenticateToken, requireAdmin } = require('../middleware/auth');
+const uploadPosts = require('../middleware/uploadPosts');
+const fs = require('fs');
+const path = require('path');
+
+const postsFile = path.join(__dirname, '..', 'data', 'posts.json');
+
+function readPosts() {
+  if (!fs.existsSync(postsFile)) return [];
+  try {
+    const raw = fs.readFileSync(postsFile, 'utf8');
+    return JSON.parse(raw || '[]');
+  } catch (err) {
+    console.error('Error reading posts.json', err);
+    return [];
+  }
+}
+
+function writePosts(posts) {
+  const dir = path.dirname(postsFile);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(postsFile, JSON.stringify(posts, null, 2), 'utf8');
+}
 
 // Import Models
 const User = require('../models/User');
@@ -155,5 +177,136 @@ router.post('/change-password', authenticateToken, requireAdmin, async (req, res
   }
 });
 
+/**
+ * GET /api/admin/posts/all - Lấy tất cả bài viết kể cả bị ẩn (admin only)
+ */
+router.get('/posts/all', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const posts = readPosts();
+    res.json({ success: true, posts });
+  } catch (error) {
+    console.error('Get all posts error:', error);
+    res.status(500).json({ error: 'Lỗi tải bài viết' });
+  }
+});
+
+/**
+ * POST /api/admin/posts/upload - Upload ảnh bài viết (admin only)
+ */
+router.post('/posts/upload', authenticateToken, requireAdmin, uploadPosts.single('image'), (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ error: 'Không có file được upload' });
+    }
+    
+    const imageUrl = `/uploads/posts/${req.file.filename}`;
+    console.log('✅ Upload post image:', imageUrl);
+    res.json({ success: true, imageUrl });
+  } catch (error) {
+    console.error('Upload posts error:', error);
+    res.status(500).json({ error: 'Lỗi upload ảnh' });
+  }
+});
+
+/**
+ * POST /api/admin/posts - Tạo bài viết mới (admin only)
+ * Body: { title, slug, date, excerpt, content, image }
+ */
+router.post('/posts', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const { title, slug, date, excerpt, content, image } = req.body;
+    if (!title || !content) return res.status(400).json({ error: 'Thiếu title hoặc content' });
+
+    const posts = readPosts();
+    const finalSlug = slug && slug.trim() !== '' ? slug.trim() : title.toLowerCase().replace(/[^a-z0-9\-]+/g, '-').replace(/^-|-$/g, '');
+
+    if (posts.find(p => p.slug === finalSlug)) {
+      return res.status(400).json({ error: 'Slug đã tồn tại. Vui lòng chọn slug khác' });
+    }
+
+    const newPost = {
+      slug: finalSlug,
+      title: title.trim(),
+      date: date || new Date().toISOString().slice(0,10),
+      excerpt: excerpt || '',
+      image: image || '',
+      content: content,
+      hidden: false // Mặc định bài viết hiển thị
+    };
+
+    posts.unshift(newPost); // đẩy lên đầu
+    writePosts(posts);
+
+    res.json({ success: true, post: newPost });
+  } catch (error) {
+    console.error('Create post error:', error);
+    res.status(500).json({ error: 'Lỗi tạo bài viết' });
+  }
+});
+
+/**
+ * DELETE /api/admin/posts/:slug - Xóa bài viết vĩnh viễn (admin only)
+ */
+router.delete('/posts/:slug', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const { slug } = req.params;
+    let posts = readPosts();
+    
+    const index = posts.findIndex(p => p.slug === slug);
+    if (index === -1) {
+      return res.status(404).json({ error: 'Không tìm thấy bài viết' });
+    }
+    
+    // Xóa vĩnh viễn khỏi mảng
+    posts.splice(index, 1);
+    writePosts(posts);
+    
+    res.json({ success: true, message: 'Đã xóa bài viết vĩnh viễn' });
+  } catch (error) {
+    console.error('Delete post error:', error);
+    res.status(500).json({ error: 'Lỗi xóa bài viết' });
+  }
+});
+
+/**
+ * PATCH /api/admin/posts/:slug/toggle-visibility - Ẩn/hiện bài viết (admin only)
+ */
+router.patch('/posts/:slug/toggle-visibility', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const { slug } = req.params;
+    let posts = readPosts();
+    
+    const post = posts.find(p => p.slug === slug);
+    if (!post) {
+      return res.status(404).json({ error: 'Không tìm thấy bài viết' });
+    }
+    
+    post.hidden = !post.hidden;
+    writePosts(posts);
+    
+    res.json({ success: true, post, message: post.hidden ? 'Đã ẩn bài viết' : 'Đã hiện bài viết' });
+  } catch (error) {
+    console.error('Toggle visibility error:', error);
+    res.status(500).json({ error: 'Lỗi cập nhật trạng thái' });
+  }
+});
+
+// Multer error handler middleware
+router.use((err, req, res, next) => {
+  if (err.name === 'MulterError') {
+    console.error('Multer error:', err);
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(400).json({ error: 'File quá lớn! Kích thước tối đa là 5MB' });
+    }
+    return res.status(400).json({ error: 'Lỗi upload file: ' + err.message });
+  }
+  
+  if (err.message && err.message.includes('Chỉ chấp nhận')) {
+    return res.status(400).json({ error: err.message });
+  }
+  
+  next(err);
+});
 
 module.exports = router;
+
