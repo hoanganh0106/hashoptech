@@ -120,8 +120,11 @@
           editingPostSlug = slug;
           
           // Update form title and button
-          postFormContainer.querySelector('h3').textContent = '✏️ Sửa Bài Viết';
-          postForm.querySelector('button[type="submit"]').innerHTML = '<i class="fas fa-save"></i> Cập nhật bài viết';
+          const formTitle = document.getElementById('postFormTitle');
+          if (formTitle) {
+            formTitle.textContent = '✏️ Sửa Bài Viết';
+          }
+          postForm.querySelector('button[type="submit"]').textContent = 'Cập nhật bài viết';
           
           // Show form and scroll to it
           postFormContainer.style.display = 'block';
@@ -189,8 +192,11 @@
       }
       
       // Update form title and button
-      postFormContainer.querySelector('h3').textContent = '➕ Thêm Bài Viết Mới';
-      postForm.querySelector('button[type="submit"]').innerHTML = '<i class="fas fa-plus"></i> Tạo bài viết';
+      const formTitle = document.getElementById('postFormTitle');
+      if (formTitle) {
+        formTitle.textContent = '➕ Thêm Bài Viết Mới';
+      }
+      postForm.querySelector('button[type="submit"]').textContent = 'Tạo bài viết';
       
       postFormContainer.style.display = 'block';
       window.scrollTo({ top: postFormContainer.offsetTop - 20, behavior: 'smooth' });
