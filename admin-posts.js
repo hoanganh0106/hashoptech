@@ -121,10 +121,18 @@
           
           // Update form title and button
           const formTitle = document.getElementById('postFormTitle');
+          console.log('Form title element:', formTitle); // Debug
           if (formTitle) {
             formTitle.textContent = '✏️ Sửa Bài Viết';
+          } else {
+            console.error('postFormTitle element not found!');
           }
-          postForm.querySelector('button[type="submit"]').textContent = 'Cập nhật bài viết';
+          
+          const submitBtn = postForm.querySelector('button[type="submit"]');
+          console.log('Submit button:', submitBtn); // Debug
+          if (submitBtn) {
+            submitBtn.textContent = 'Cập nhật bài viết';
+          }
           
           // Show form and scroll to it
           postFormContainer.style.display = 'block';
