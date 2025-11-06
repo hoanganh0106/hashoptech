@@ -159,20 +159,38 @@ function renderProducts() {
     // Nhóm sản phẩm theo category
     const groupedProducts = groupProductsByCategory(filteredProducts);
     
-    // Render từng nhóm category - Shopee Style
-    productsGrid.innerHTML = Object.keys(groupedProducts).map(category => {
+    // Render từng nhóm category - Shopee Style with Side Navigation Arrows
+    productsGrid.innerHTML = Object.keys(groupedProducts).map((category, index) => {
         const products = groupedProducts[category];
+        const categoryId = `category-${index}`;
         return `
             <div class="category-section">
                 <div class="category-header">
                     <h3 class="category-title">${category}</h3>
+                    <button class="category-see-all" onclick="filterByCategory('${category}')" title="Xem tất cả sản phẩm ${category}">
+                        Xem Tất Cả
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
                 </div>
-                <div class="category-products-scroll">
-                    ${products.map(product => renderProductCard(product)).join('')}
+                <div class="category-scroll-wrapper">
+                    <button class="category-nav-btn" onclick="scrollCategoryProducts('${categoryId}', 'left')" 
+                            id="prev-${categoryId}" title="Xem sản phẩm phía trước">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="category-products-scroll" id="${categoryId}">
+                        ${products.map(product => renderProductCard(product)).join('')}
+                    </div>
+                    <button class="category-nav-btn" onclick="scrollCategoryProducts('${categoryId}', 'right')" 
+                            id="next-${categoryId}" title="Xem sản phẩm phía sau">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
                 </div>
             </div>
         `;
     }).join('');
+    
+    // Initialize scroll button states after rendering
+    setTimeout(updateAllScrollButtonStates, 100);
 }
 
 /**
@@ -1081,6 +1099,27 @@ function startOrderStatusCheck(orderCode, customerEmail) {
     }, 10000); // Check every 10 seconds
 }
 
+// Toggle Mobile Menu
+function toggleMobileMenu() {
+    const overlay = document.getElementById('mobileMenuOverlay');
+    const sidebar = document.getElementById('mobileMenuSidebar');
+    
+    if (overlay && sidebar) {
+        overlay.classList.toggle('active');
+        sidebar.classList.toggle('active');
+        
+        // Prevent body scroll when menu is open
+        if (sidebar.classList.contains('active')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    }
+}
+
+// Expose to global scope
+window.toggleMobileMenu = toggleMobileMenu;
+
 // Toggle Floating Contact Bubble
 function toggleContact() {
     const contactButtons = document.getElementById('contactButtons');
@@ -1112,15 +1151,20 @@ document.addEventListener('click', function(e) {
  * Search products by phrase (not individual words)
  */
 function searchProducts() {
-    const searchInput = document.getElementById('productSearchInput');
-    const clearBtn = document.getElementById('clearSearchBtn');
+    const searchInput = document.getElementById('productSearchInputMain') || document.getElementById('productSearchInput');
+    const clearBtn = document.getElementById('clearSearchBtnMain') || document.getElementById('clearSearchBtn');
+    
+    if (!searchInput) return;
+    
     const searchTerm = searchInput.value.trim().toLowerCase();
     
     // Show/hide clear button
-    if (searchTerm.length > 0) {
-        clearBtn.style.display = 'flex';
-    } else {
-        clearBtn.style.display = 'none';
+    if (clearBtn) {
+        if (searchTerm.length > 0) {
+            clearBtn.style.display = 'flex';
+        } else {
+            clearBtn.style.display = 'none';
+        }
     }
     
     if (searchTerm.length === 0) {
@@ -1161,11 +1205,15 @@ function searchProducts() {
  * Clear search
  */
 function clearSearch() {
-    const searchInput = document.getElementById('productSearchInput');
-    const clearBtn = document.getElementById('clearSearchBtn');
+    const searchInput = document.getElementById('productSearchInputMain') || document.getElementById('productSearchInput');
+    const clearBtn = document.getElementById('clearSearchBtnMain') || document.getElementById('clearSearchBtn');
+    
+    if (!searchInput) return;
     
     searchInput.value = '';
-    clearBtn.style.display = 'none';
+    if (clearBtn) {
+        clearBtn.style.display = 'none';
+    }
     
     // Apply current category filter
     if (currentCategory === 'all') {
@@ -1183,7 +1231,7 @@ function clearSearch() {
  * Update search statistics
  */
 function updateSearchStats(filteredCount, totalCount) {
-    const searchStats = document.getElementById('searchStats');
+    const searchStats = document.getElementById('searchStatsMain') || document.getElementById('searchStats');
     
     if (!searchStats) return;
     
@@ -1199,4 +1247,83 @@ function updateSearchStats(filteredCount, totalCount) {
         `;
     }
 }
+
+/**
+ * Horizontal scrolling for category products (Desktop navigation)
+ */
+function scrollCategoryProducts(categoryId, direction) {
+    const container = document.getElementById(categoryId);
+    if (!container) return;
+    
+    const scrollAmount = 340; // Scroll 2 products at a time (160px + 20px gap) * 2
+    const currentScroll = container.scrollLeft;
+    
+    if (direction === 'left') {
+        container.scrollTo({
+            left: currentScroll - scrollAmount,
+            behavior: 'smooth'
+        });
+    } else {
+        container.scrollTo({
+            left: currentScroll + scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+    
+    // Update button states after scroll
+    setTimeout(() => updateScrollButtonStates(categoryId), 300);
+}
+
+/**
+ * Update scroll button states for a specific category
+ */
+function updateScrollButtonStates(categoryId) {
+    const container = document.getElementById(categoryId);
+    const prevBtn = document.getElementById(`prev-${categoryId}`);
+    const nextBtn = document.getElementById(`next-${categoryId}`);
+    
+    if (!container || !prevBtn || !nextBtn) return;
+    
+    const isAtStart = container.scrollLeft <= 5;
+    const isAtEnd = container.scrollLeft >= (container.scrollWidth - container.clientWidth - 5);
+    
+    prevBtn.disabled = isAtStart;
+    nextBtn.disabled = isAtEnd;
+}
+
+/**
+ * Update all scroll button states
+ */
+function updateAllScrollButtonStates() {
+    const categoryContainers = document.querySelectorAll('.category-products-scroll[id^="category-"]');
+    categoryContainers.forEach(container => {
+        updateScrollButtonStates(container.id);
+        
+        // Add scroll event listener to update buttons on scroll
+        container.addEventListener('scroll', () => {
+            updateScrollButtonStates(container.id);
+        });
+    });
+}
+
+/**
+ * Initialize horizontal scroll functionality
+ */
+function initializeHorizontalScroll() {
+    // Add keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.target.classList.contains('category-products-scroll')) {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                scrollCategoryProducts(e.target.id, 'left');
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                scrollCategoryProducts(e.target.id, 'right');
+            }
+        }
+    });
+}
+
+// Initialize horizontal scroll when DOM is loaded
+document.addEventListener('DOMContentLoaded', initializeHorizontalScroll);
 

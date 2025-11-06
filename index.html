@@ -4,18 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shop Tài Khoản - Mua Bán Tài Khoản Uy Tín</title>
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HaShopTech">
+    <meta property="og:title" content="HaShopTech - Smart Tech Marketplace">
+    <meta property="og:description" content="Nền tảng mua bán tài khoản số.">
+    <meta property="og:url" content="https://hashoptech.me/">
+    <meta property="og:image" content="https://hashoptech.me/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HaShopTech - Smart Tech Marketplace">
+    <meta name="twitter:description" content="Nền tảng mua bán tài khoản số.">
+    <meta name="twitter:image" content="https://hashoptech.me/preview.jpg">
+    <link rel="canonical" href="https://hashoptech.me/">
     <link rel="stylesheet" href="style.css?v=20251106-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
+<body class="dark">
     <!-- Header -->
-    <header class="header">
+    <header class="header starry-bg">
         <div class="container">
             <div class="nav">
-                <div class="logo">
+                <a href="/" class="logo" title="Trang chủ">
                     <i class="fas fa-user-shield"></i>
                     <span>HoangAnh</span>
-                </div>
+                </a>
                 <nav class="nav-menu">
                     <a href="/" class="nav-link active" data-scroll-to="home">Trang chủ</a>
                     <a href="/" class="nav-link" data-scroll-to="products">Sản phẩm</a>
@@ -23,40 +39,31 @@
                     <a href="/" class="nav-link" data-scroll-to="about">Giới thiệu</a>
                     <a href="/" class="nav-link" data-scroll-to="contact">Liên hệ</a>
                 </nav>
-                <div style="display: flex; align-items: center; gap: 1rem;">
-                    <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Chế độ tối">
-                        <i class="fas fa-moon"></i>
-                    </button>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <!-- Mobile-only quick link to Posts -->
+                    <a href="/post" class="nav-link mobile-only" title="Bài viết">
+                        <i class="fas fa-newspaper"></i>
+                    </a>
                     <div class="cart-icon" onclick="toggleCart()">
                         <i class="fas fa-shopping-cart"></i>
                         <span class="cart-count">0</span>
                     </div>
                 </div>
             </div>
-            
-            <!-- Search Bar in Header -->
-            <div class="header-search">
-                <div class="search-box">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="productSearchInput" placeholder="Tìm kiếm sản phẩm theo tên, danh mục hoặc mô tả..." onkeyup="searchProducts()">
-                    <button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" style="display: none;">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-                <div class="search-stats" id="searchStats">
-                    <!-- Search results count will be shown here -->
-                </div>
-            </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="hero" id="home">
+    <section class="hero starry-bg" id="home">
+        <div class="hero-tech-pattern"></div>
+        <div class="hero-glow"></div>
         <div class="container">
             <div class="hero-content">
                 <h1 class="hero-title">Mua Bán Tài Khoản Uy Tín</h1>
-                <p class="hero-subtitle">Cung cấp các loại tài khoản chất lượng cao với giá tốt nhất</p>
-                <button class="btn btn-primary" onclick="scrollToSection('products')">Xem sản phẩm</button>
+                <p class="hero-subtitle">Cung cấp tài khoản chất lượng cao với giá tốt nhất</p>
+            </div>
+            <div class="hero-tech-icon">
+                <i class="fas fa-microchip"></i>
             </div>
         </div>
     </section>
@@ -65,7 +72,6 @@
     <!-- Products Section -->
     <section class="products" id="products">
         <div class="container">
-            <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
             
             <!-- Category Filter -->
             <div class="category-filter">
@@ -77,6 +83,17 @@
                     <!-- Category buttons will be dynamically inserted here -->
                 </div>
             </div>
+
+            <!-- Search Box -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="productSearchInputMain" placeholder="Tìm kiếm sản phẩm..." onkeyup="searchProducts()">
+                    <button type="button" id="clearSearchBtnMain" class="clear-search-btn" onclick="clearSearch()" style="display: none;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
             
             <div class="products-grid" id="productsGrid">
                 <!-- Products will be dynamically inserted here -->
@@ -85,7 +102,7 @@
     </section>
 
     <!-- About Section -->
-    <section class="about" id="about">
+    <section class="about starry-bg" id="about">
         <div class="container">
             <h2 class="section-title">Tại Sao Chọn Chúng Tôi?</h2>
             <div class="features-grid">
@@ -115,7 +132,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="contact" id="contact">
+    <section class="contact starry-bg" id="contact">
         <div class="container">
             <h2 class="section-title">Liên Hệ</h2>
             <div class="contact-grid">
@@ -146,7 +163,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer starry-bg">
         <div class="container">
             <p>&copy; 2025 HaShopTech</p>
             <div class="social-links">
@@ -161,11 +178,9 @@
         <div class="contact-buttons" id="contactButtons">
             <a href="https://t.me/hoanganh1162" target="_blank" class="contact-btn telegram-btn" title="Telegram">
                 <i class="fab fa-telegram"></i>
-                <span>Telegram</span>
             </a>
             <a href="https://facebook.com/HoangAnh.Sw" target="_blank" class="contact-btn facebook-btn" title="Facebook">
                 <i class="fab fa-facebook"></i>
-                <span>Facebook</span>
             </a>
         </div>
         <button class="contact-toggle" onclick="toggleContact()" title="Liên hệ">

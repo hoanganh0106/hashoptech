@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bài viết - HaShopTech</title>
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HaShopTech">
+    <meta property="og:title" content="HaShopTech - Smart Tech Marketplace">
+    <meta property="og:description" content="Nền tảng mua bán tài khoản số.">
+    <meta property="og:url" content="https://hashoptech.me/post">
+    <meta property="og:image" content="https://hashoptech.me/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HaShopTech - Smart Tech Marketplace">
+    <meta name="twitter:description" content="Nền tảng mua bán tài khoản số.">
+    <meta name="twitter:image" content="https://hashoptech.me/preview.jpg">
+    <link rel="canonical" href="https://hashoptech.me/post">
     <base href="/">
     <link rel="stylesheet" href="/style.css?v=20251106-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -61,15 +77,15 @@
         }
     </style>
 </head>
-<body>
+<body class="dark">
     <!-- Header (same nav as index, with Bài viết active) -->
     <header class="header">
         <div class="container">
             <div class="nav">
-                <div class="logo">
+                <a href="/" class="logo" title="Trang chủ">
                     <i class="fas fa-user-shield"></i>
                     <span>HoangAnh</span>
-                </div>
+                </a>
                 <nav class="nav-menu">
                     <a href="/" class="nav-link">Trang chủ</a>
                     <a href="/?scrollTo=products" class="nav-link">Sản phẩm</a>
@@ -77,10 +93,11 @@
                     <a href="/?scrollTo=about" class="nav-link">Giới thiệu</a>
                     <a href="/?scrollTo=contact" class="nav-link">Liên hệ</a>
                 </nav>
-                <div style="display: flex; align-items: center; gap: 1rem;">
-                    <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Chế độ tối">
-                        <i class="fas fa-moon"></i>
-                    </button>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <!-- Mobile-only quick link to Home -->
+                    <a href="/" class="nav-link mobile-only" title="Trang chủ">
+                        <i class="fas fa-home"></i>
+                    </a>
                     <div class="cart-icon" onclick="toggleCart()">
                         <i class="fas fa-shopping-cart"></i>
                         <span class="cart-count">0</span>
