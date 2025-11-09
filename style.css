@@ -73,8 +73,10 @@ body {
     line-height: 1.6;
     color: var(--text-color);
     background-color: var(--background-color);
-    overflow-x: hidden; /* Prevent horizontal scroll */
+    overflow-x: hidden;
     transition: background-color 0.3s ease, color 0.3s ease;
+    padding-top: 70px; /* Space for fixed header - giảm xuống để sát hơn */
+    margin: 0;
 }
 
 .container {
@@ -83,18 +85,39 @@ body {
     padding: 0 20px;
     width: 100%;
     overflow-x: hidden;
+    position: relative;
+    z-index: 2; /* ensure content sits above the star layers */
 }
 
 .header {
-    background: linear-gradient(90deg, #141A3A, #1E2C57, #141A3A);
-    color: #FFFFFF;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: linear-gradient(135deg, rgba(23, 25, 51, 0.7) 0%, rgba(23, 25, 51, 0.8) 50%, rgba(23, 25, 51, 0.7) 100%) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    color: #FFFFFF !important;
     padding: 1rem 0 0.5rem 0;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 8px rgba(50,50,150,0.4);
-    width: 100%;
-    overflow: hidden;
+    z-index: 9999 !important;
+    overflow: visible !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transform: none !important;
+}
+
+.header.scrolled {
+    background: linear-gradient(135deg, rgba(23, 25, 51, 0.95) 0%, rgba(23, 25, 51, 0.98) 50%, rgba(23, 25, 51, 0.95) 100%) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 40px rgba(129, 140, 248, 0.15) !important;
+}
+
+.header .container {
+    position: static !important;
+    overflow: visible !important;
+    transform: none !important;
+    z-index: auto !important;
 }
 
 
@@ -105,18 +128,19 @@ body {
     width: 100%;
     overflow: hidden;
     flex-wrap: nowrap;
+    background: transparent;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 1.1rem;
+    gap: 0.5rem;
+    font-size: 1.2rem;
     font-weight: bold;
     color: #fff;
     text-decoration: none;
     cursor: pointer;
-    transition: opacity 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .logo:hover {
@@ -125,26 +149,55 @@ body {
 }
 
 .logo i {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
+    color: #a78bfa;
 }
 
 .nav-menu {
     display: flex;
-    gap: 2rem;
+    gap: 1rem;
+    background: transparent;
 }
 
 .nav-link {
     color: white;
     text-decoration: none;
     font-weight: 500;
-    transition: opacity 0.3s;
-    padding: 0.4rem 0.6rem; /* smaller */
-    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    position: relative;
+    background: transparent;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+}
+
+.nav-link:hover::before,
+.nav-link.active::before {
+    opacity: 1;
 }
 
 .nav-link:hover,
 .nav-link.active {
-    background-color: rgba(255, 255, 255, 0.2);
+    background: rgba(139, 92, 246, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    color: #fff;
+    transform: translateY(-2px);
 }
 
 /* Mobile-only helper class (hidden on desktop) */
@@ -159,26 +212,36 @@ body {
         gap: 6px;
         color: #fff;
         text-decoration: none;
-        padding: 0.45rem 0.75rem;
-        border-radius: 8px;
-        background: rgba(255,255,255,0.18);
+        padding: 0.5rem 0.85rem;
+        border-radius: 12px;
+        background: rgba(139, 92, 246, 0.15);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        box-shadow: 0 2px 8px rgba(139, 92, 246, 0.2),
+                    inset 0 1px 1px rgba(255, 255, 255, 0.1);
         white-space: nowrap;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .mobile-only:hover {
-        background: rgba(255,255,255,0.28);
+        background: rgba(139, 92, 246, 0.25);
+        box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3),
+                    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px);
     }
 }
 
 .cart-icon {
     position: relative;
     cursor: pointer;
-    font-size: 1.2rem; /* smaller */
-    padding: 0.35rem; /* smaller */
-    transition: transform 0.3s;
+    font-size: 1.2rem;
+    padding: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cart-icon:hover {
     transform: scale(1.1);
+    opacity: 0.9;
 }
 
 .cart-count {
@@ -208,8 +271,9 @@ body {
     min-height: 280px;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
     contain: paint;
+    margin-top: -70px; /* Kéo hero lên sát header */
+    padding-top: calc(3rem + 70px); /* Bù lại padding để content không bị che */
 }
 
 /* Tech Pattern Background */
@@ -311,6 +375,63 @@ body {
     position: relative;
     overflow: hidden;
     contain: paint;
+}
+
+/* Apply starry layers to the whole page (body) */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(2px 2px at 20px 30px, #ffffff 80%, transparent),
+                radial-gradient(1.5px 1.5px at 150px 80px, #a3b9ff 80%, transparent),
+                radial-gradient(2px 2px at 250px 120px, #7fa4ff 80%, transparent),
+                radial-gradient(1px 1px at 350px 200px, #ffffff 70%, transparent),
+                radial-gradient(1.5px 1.5px at 450px 300px, #99bbff 80%, transparent),
+                radial-gradient(2px 2px at 50px 160px, #ffffff 80%, transparent),
+                radial-gradient(1px 1px at 180px 240px, #a3b9ff 80%, transparent),
+                radial-gradient(1.5px 1.5px at 320px 60px, #7fa4ff 80%, transparent),
+                radial-gradient(2px 2px at 420px 180px, #ffffff 70%, transparent),
+                radial-gradient(1px 1px at 280px 380px, #99bbff 80%, transparent),
+                radial-gradient(1.5px 1.5px at 80px 320px, #a3b9ff 80%, transparent),
+                radial-gradient(2px 2px at 380px 260px, #7fa4ff 80%, transparent),
+                radial-gradient(1px 1px at 120px 400px, #ffffff 80%, transparent),
+                radial-gradient(1.5px 1.5px at 360px 140px, #99bbff 80%, transparent),
+                radial-gradient(2px 2px at 480px 360px, #a3b9ff 80%, transparent),
+                radial-gradient(1px 1px at 220px 100px, #ffffff 70%, transparent),
+                radial-gradient(1.5px 1.5px at 440px 280px, #7fa4ff 80%, transparent),
+                radial-gradient(2px 2px at 160px 340px, #99bbff 80%, transparent),
+                radial-gradient(1px 1px at 300px 40px, #a3b9ff 80%, transparent),
+                radial-gradient(1.5px 1.5px at 60px 200px, #ffffff 80%, transparent);
+    background-repeat: repeat;
+    background-size: 700px 700px;
+    animation: moveStars 30s linear infinite;
+    pointer-events: none;
+    z-index: 0; /* below content but above page background */
+    will-change: transform;
+}
+
+body::after {
+    animation-duration: 48s;
+    opacity: 0.12;
+}
+
+body::before {
+    opacity: 0.22;
+}
+
+/* Ensure main content sits above the fixed star layers */
+main,
+.container,
+header,
+.footer,
+.modal,
+.cart-sidebar {
+    position: relative;
+    z-index: 2;
 }
 
 /* Tầng sao - clip vào container */
@@ -719,7 +840,8 @@ body {
 /* About Section */
 .about {
     padding: 4rem 0;
-    background-color: white;
+    /* fully transparent so it matches the page background (stars show through) */
+    background: transparent;
     position: relative;
     overflow: hidden;
 }
@@ -745,6 +867,24 @@ body {
 
 /* Mobile responsive: Make about features horizontal */
 @media (max-width: 768px) {
+    /* Header Mobile - Fixed Override */
+    .header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        padding: 0.75rem 0 0.5rem 0;
+        z-index: 9999 !important;
+        overflow: visible !important;
+    }
+    
+    .header .container {
+        position: static !important;
+        overflow: visible !important;
+        transform: none !important;
+    }
+    
     .features-grid {
         display: flex;
         flex-direction: row;
@@ -2231,9 +2371,22 @@ html {
     
     /* Fix any potential overflow issues */
     .header {
-        overflow-x: hidden;
-        width: 100%;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        overflow: visible !important;
+        width: 100% !important;
         padding: 0.75rem 0 0.5rem 0;
+        z-index: 9999 !important;
+        transform: none !important;
+    }
+    
+    .header .container {
+        position: static !important;
+        overflow: visible !important;
+        transform: none !important;
+        z-index: auto !important;
     }
     
     .nav {
@@ -2367,8 +2520,9 @@ body.dark .footer {
     border-top: 1px solid #334155;
 }
 
+/* Make sure .about remains transparent in dark mode as well so starry background shows through */
 body.dark .about {
-    background-color: #1e293b;
+    background: transparent;
 }
 
 body.dark .contact-form {
