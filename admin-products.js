@@ -210,60 +210,87 @@ async function editProductNew(id) {
 }
 
 /**
- * HTML form sản phẩm
+ * HTML form sản phẩm với giao diện đồng bộ
  */
 function getProductFormHTML(product = null) {
     // Map imageUrl từ backend sang image_url cho frontend
     const imageUrl = product?.image_url || product?.imageUrl || '';
     
     return `
-        <h2>${product ? 'Sửa' : 'Thêm'} Sản Phẩm</h2>
-        <form id="productForm" onsubmit="saveProduct(event)">
-            <div class="form-group">
-                <label>Tên sản phẩm *</label>
-                <input type="text" id="productName" class="form-input" value="${product?.name || ''}" autocomplete="off" spellcheck="false" required>
-            </div>
+        <h2 style="margin-bottom: 1.5rem; color: #1e293b;">
+            <i class="fas fa-${product ? 'edit' : 'plus-circle'}"></i> ${product ? 'Sửa' : 'Thêm'} Sản Phẩm
+        </h2>
+        <form id="productForm" onsubmit="saveProduct(event)" style="max-height: 70vh; overflow-y: auto; padding-right: 0.5rem;">
+            <!-- Thông tin cơ bản -->
+            <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid #e2e8f0;">
+                <h3 style="margin: 0 0 1rem 0; color: #475569; font-size: 0.95rem; font-weight: 600;">
+                    📋 Thông tin cơ bản
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <div class="form-group" style="margin: 0;">
+                        <label style="font-size: 0.875rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.25rem;">Tên sản phẩm *</label>
+                        <input type="text" id="productName" class="form-input" value="${product?.name || ''}" autocomplete="off" spellcheck="false" required placeholder="VD: Netflix Premium" style="width: 100%;">
+                    </div>
 
-            <div class="form-group">
-                <label>Danh mục *</label>
-                <input type="text" id="productCategory" class="form-input" value="${product?.category || ''}" placeholder="VD: Streaming, Music, Design..." autocomplete="off" spellcheck="false" required>
-            </div>
-
-            <div class="form-group">
-                <label>Mô tả</label>
-                <textarea id="productDescription" class="form-textarea" rows="3" autocomplete="off" spellcheck="false" placeholder="Mô tả sản phẩm (mỗi dòng 1 mục)&#10;VD:&#10;Tính năng 1&#10;Tính năng 2&#10;Tính năng 3">${product?.description || ''}</textarea>
-            </div>
-
-            <div class="form-group">
-                <label>Icon/Emoji</label>
-                <input type="text" id="productIcon" class="form-input" value="${product?.icon || ''}" placeholder="🎬">
-                <small style="color:#666;">VD: 🎬, 🎵, 🎨, 📺, etc.</small>
-            </div>
-
-            <div class="form-group">
-                <label>Ảnh sản phẩm</label>
-                <input type="file" id="productImage" class="form-input" accept="image/*" onchange="uploadProductImage()">
-                <div id="imagePreview" style="margin-top:0.5rem;">
-                    ${imageUrl ? `<img src="${imageUrl}" style="max-width:200px; border-radius:8px;">` : ''}
+                    <div class="form-group" style="margin: 0;">
+                        <label style="font-size: 0.875rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.25rem;">Danh mục *</label>
+                        <input type="text" id="productCategory" class="form-input" value="${product?.category || ''}" placeholder="VD: Streaming" autocomplete="off" spellcheck="false" required style="width: 100%;">
+                    </div>
                 </div>
-                <input type="hidden" id="productImageUrl" value="${imageUrl}">
+
+                <div class="form-group" style="margin: 0.75rem 0 0 0;">
+                    <label style="font-size: 0.875rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.25rem;">Mô tả</label>
+                    <textarea id="productDescription" class="form-textarea" rows="3" autocomplete="off" spellcheck="false" placeholder="Mô tả sản phẩm (mỗi dòng 1 mục)&#10;VD:&#10;• Xem không giới hạn&#10;• Chất lượng 4K&#10;• Chia sẻ nhiều thiết bị" style="width: 100%;">${product?.description || ''}</textarea>
+                </div>
             </div>
 
-            <hr style="margin: 2rem 0;">
+            <!-- Hình ảnh & Icon -->
+            <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid #e2e8f0;">
+                <h3 style="margin: 0 0 1rem 0; color: #475569; font-size: 0.95rem; font-weight: 600;">
+                    🖼️ Hình ảnh & Icon
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <div class="form-group" style="margin: 0;">
+                        <label style="font-size: 0.875rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.25rem;">Icon/Emoji</label>
+                        <input type="text" id="productIcon" class="form-input" value="${product?.icon || ''}" placeholder="🎬" style="width: 100%; font-size: 1.5rem; text-align: center;">
+                        <small style="color:#64748b; font-size: 0.75rem;">VD: 🎬, 🎵, 🎨, 📺</small>
+                    </div>
 
-            <h3 style="margin-bottom: 1rem;">Các Gói/Options</h3>
-            <div id="variantsList"></div>
-            
-            <button type="button" class="btn btn-secondary" onclick="addVariant()" style="margin-bottom: 2rem;">
-                <i class="fas fa-plus"></i> Thêm gói
-            </button>
+                    <div class="form-group" style="margin: 0;">
+                        <label style="font-size: 0.875rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.25rem;">Ảnh sản phẩm</label>
+                        <input type="file" id="productImage" class="form-input" accept="image/*" onchange="uploadProductImage()" style="width: 100%; font-size: 0.875rem;">
+                        <input type="hidden" id="productImageUrl" value="${imageUrl}">
+                    </div>
+                </div>
+                
+                <div id="imagePreview" style="margin-top: 0.75rem; text-align: center;">
+                    ${imageUrl ? `<img src="${imageUrl}" style="max-width: 200px; max-height: 200px; border-radius: 8px; border: 2px solid #e2e8f0;">` : '<p style="color: #94a3b8; font-size: 0.875rem; margin: 0;">Chưa có ảnh</p>'}
+                </div>
+            </div>
 
-            <div style="display: flex; gap: 1rem;">
-                <button type="submit" class="btn btn-primary" style="flex:1;">
-                    <i class="fas fa-save"></i> Lưu sản phẩm
+            <!-- Các gói/Options -->
+            <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid #e2e8f0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="margin: 0; color: #475569; font-size: 0.95rem; font-weight: 600;">
+                        📦 Các Gói/Options
+                    </h3>
+                    <button type="button" class="btn btn-secondary" onclick="addVariant()" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                        <i class="fas fa-plus"></i> Thêm gói
+                    </button>
+                </div>
+                
+                <div id="variantsList"></div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="product-modal-actions" style="display: flex; gap: 0.75rem; position: sticky; bottom: 0; padding: 1rem 0; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1; padding: 0.75rem;">
+                    <i class="fas fa-save"></i> ${product ? 'Cập nhật' : 'Tạo'} sản phẩm
                 </button>
-                <button type="button" class="btn btn-secondary" onclick="document.getElementById('productModal').style.display='none'; document.getElementById('productModal').classList.remove('show', 'active'); return false;">
-                    Hủy
+                <button type="button" class="btn btn-secondary" onclick="closeModal()" style="flex: 0.5; padding: 0.75rem;">
+                    <i class="fas fa-times"></i> Hủy
                 </button>
             </div>
         </form>
@@ -346,9 +373,12 @@ async function uploadProductImage() {
 }
 
 /**
- * Thêm variant
+ * Thêm variant - Lưu dữ liệu hiện tại trước khi thêm mới
  */
 function addVariant() {
+    // Lưu dữ liệu hiện tại trước khi thêm variant mới
+    updateVariantsFromForm();
+    
     const variant = {
         id: Date.now(),
         name: '',
@@ -362,7 +392,7 @@ function addVariant() {
 }
 
 /**
- * Render danh sách variants
+ * Render danh sách variants với giao diện đồng bộ và responsive
  */
 function renderVariants() {
     const container = document.getElementById('variantsList');
@@ -375,38 +405,38 @@ function renderVariants() {
     console.log('Rendering variants:', productVariants);
 
     container.innerHTML = productVariants.map((v, index) => `
-        <div class="variant-item" style="background:#f8f9fa; padding:1rem; border-radius:8px; margin-bottom:1rem;">
+        <div class="variant-item" style="background:#f8f9fa; padding:1rem; border-radius:8px; margin-bottom:1rem; border:1px solid #e2e8f0;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                <strong>Gói ${index + 1}</strong>
-                <button type="button" class="btn btn-danger" onclick="removeVariant(${index})" style="padding:0.25rem 0.75rem; font-size:0.875rem;">
-                    <i class="fas fa-trash"></i>
+                <strong style="color:#1e293b; font-size:0.95rem;">Gói ${index + 1}</strong>
+                <button type="button" class="btn btn-danger" onclick="removeVariant(${index})" style="padding:0.4rem 0.8rem; font-size:0.85rem;">
+                    <i class="fas fa-trash"></i> Xóa
                 </button>
             </div>
             
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-bottom:0.75rem;">
                 <div>
-                    <label style="font-size:0.875rem; font-weight:600;">Tên gói *</label>
-                    <input type="text" class="form-input variant-name" data-index="${index}" value="${v.name}" placeholder="VD: Gói 1 tháng" autocomplete="off" spellcheck="false" required>
+                    <label style="font-size:0.875rem; font-weight:600; color:#475569; display:block; margin-bottom:0.25rem;">Tên gói *</label>
+                    <input type="text" class="form-input variant-name" data-index="${index}" value="${v.name}" placeholder="VD: Gói 1 tháng" autocomplete="off" spellcheck="false" required style="width:100%;">
                 </div>
                 
                 <div>
-                    <label style="font-size:0.875rem; font-weight:600;">Giá (VNĐ) *</label>
-                    <input type="number" class="form-input variant-price" data-index="${index}" value="${v.price}" placeholder="50000" required>
+                    <label style="font-size:0.875rem; font-weight:600; color:#475569; display:block; margin-bottom:0.25rem;">Giá (VNĐ) *</label>
+                    <input type="number" class="form-input variant-price" data-index="${index}" value="${v.price}" placeholder="50000" required style="width:100%;">
                 </div>
             </div>
 
-            <div style="margin-top:1rem;">
-                <label style="font-size:0.875rem; font-weight:600;">Mô tả gói</label>
-                <input type="text" class="form-input variant-desc" data-index="${index}" value="${v.description || ''}" placeholder="VD: Tài khoản Premium 1 tháng" autocomplete="off" spellcheck="false">
+            <div style="margin-bottom:0.75rem;">
+                <label style="font-size:0.875rem; font-weight:600; color:#475569; display:block; margin-bottom:0.25rem;">Mô tả gói</label>
+                <input type="text" class="form-input variant-desc" data-index="${index}" value="${v.description || ''}" placeholder="VD: Tài khoản Premium 1 tháng" autocomplete="off" spellcheck="false" style="width:100%;">
             </div>
 
-            <div style="margin-top:1rem;">
-                <label style="font-size:0.875rem; font-weight:600;">Loại kho *</label>
-                <select class="form-input variant-stock-type" data-index="${index}" required>
+            <div>
+                <label style="font-size:0.875rem; font-weight:600; color:#475569; display:block; margin-bottom:0.25rem;">Loại kho *</label>
+                <select class="form-input variant-stock-type" data-index="${index}" required style="width:100%;">
                     <option value="available" ${v.stockType === 'available' ? 'selected' : ''}>Có sẵn hàng</option>
                     <option value="contact" ${v.stockType === 'contact' ? 'selected' : ''}>Cần liên hệ</option>
                 </select>
-                <small style="color:#666; font-size:0.75rem; display:block; margin-top:0.25rem;">
+                <small style="color:#64748b; font-size:0.75rem; display:block; margin-top:0.25rem; line-height:1.4;">
                     • Có sẵn hàng: Tự động thêm vào giỏ hàng<br>
                     • Cần liên hệ: Yêu cầu liên hệ trực tiếp
                 </small>
@@ -435,11 +465,15 @@ function updateVariantsFromForm() {
 }
 
 /**
- * Remove variant
+ * Remove variant - Lưu dữ liệu trước khi xóa
  */
 function removeVariant(index) {
     if (confirm('Xóa gói này?')) {
+        // Lưu dữ liệu hiện tại trước
+        updateVariantsFromForm();
+        // Xóa variant
         productVariants.splice(index, 1);
+        // Render lại
         renderVariants();
     }
 }
