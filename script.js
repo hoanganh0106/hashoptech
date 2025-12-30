@@ -566,6 +566,7 @@ async function addToCart(productId, variant = null, event = null) {
         variantId: selectedVariant ? (selectedVariant.id || null) : null,
         price: price,
         icon: product.icon || '📦',
+        image: product.image_url || null,
         variant: selectedVariant
     });
 
@@ -609,7 +610,9 @@ function updateCartUI() {
 
     cartItems.innerHTML = cart.map(item => `
         <div class="cart-item">
-            <div class="cart-item-icon">${item.icon}</div>
+            <div class="cart-item-icon">
+                ${item.image ? `<img src="${item.image}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">` : item.icon}
+            </div>
             <div class="cart-item-info">
                 <div class="cart-item-name">${item.name}</div>
                 <div class="cart-item-price">${formatPrice(item.price)}</div>
