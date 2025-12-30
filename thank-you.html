@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +26,7 @@
         .thank-you-container {
             background: white;
             border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
             padding: 40px;
             max-width: 600px;
             width: 100%;
@@ -38,6 +39,7 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -52,12 +54,19 @@
         }
 
         @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
                 transform: translateY(0);
             }
+
             40% {
                 transform: translateY(-10px);
             }
+
             60% {
                 transform: translateY(-5px);
             }
@@ -147,7 +156,7 @@
         .contact-link:hover {
             background: #0056b3;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
         }
 
         .contact-link.telegram {
@@ -235,12 +244,13 @@
         }
     </style>
 </head>
+
 <body>
     <div class="thank-you-container">
         <div class="success-icon">
             <i class="fas fa-check-circle"></i>
         </div>
-        
+
         <h1>Cảm ơn bạn!</h1>
         <p style="color: #666; font-size: 1.2em; margin-bottom: 25px;">
             Thanh toán của bạn đã được xác nhận thành công
@@ -254,9 +264,9 @@
         <div class="email-notice">
             <h3>
                 <i class="fas fa-envelope"></i>
-                Thông tin tài khoản đã được gửi qua email
+                Thông tin tài khoản sẽ được gửi qua email
             </h3>
-            
+
             <div class="email-highlight" id="emailAddress">
                 <i class="fas fa-info-circle"></i>
                 Đang tải thông tin email...
@@ -283,7 +293,7 @@
 
             <p style="margin-top: 15px; font-size: 0.9em; color: #666;">
                 <i class="fas fa-clock"></i>
-                Email có thể mất vài phút để được gửi. Nếu không thấy email trong 10 phút, 
+                Email có thể mất vài phút để được gửi. Nếu không thấy email trong 10 phút,
                 vui lòng kiểm tra thư mục <strong>Spam</strong> hoặc liên hệ hỗ trợ.
             </p>
         </div>
@@ -296,7 +306,7 @@
             <p style="color: #666; margin-bottom: 15px;">
                 Nếu bạn gặp bất kỳ vấn đề nào, đừng ngần ngại liên hệ với chúng tôi
             </p>
-            
+
             <div class="contact-links">
                 <a href="https://t.me/hoanganh1162" class="contact-link telegram" target="_blank">
                     <i class="fab fa-telegram"></i>
@@ -341,4 +351,5 @@
         }, 30000);
     </script>
 </body>
+
 </html>
