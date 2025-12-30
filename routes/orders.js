@@ -47,7 +47,7 @@ router.post('/', async (req, res) => {
       if (item.variantId !== undefined && item.variantId !== null) {
         // Thử tìm theo ObjectId trước
         variant = product.variants.id(item.variantId);
-        
+
         // Nếu không tìm thấy, thử tìm theo index (nếu là number hoặc string number)
         if (!variant) {
           const variantIndex = parseInt(item.variantId);
@@ -55,13 +55,13 @@ router.post('/', async (req, res) => {
             variant = product.variants[variantIndex];
           }
         }
-        
+
         // Nếu vẫn không tìm thấy, thử tìm theo name
         if (!variant) {
           variant = product.variants.find(v => v.name === item.variantId || v.name === String(item.variantId));
         }
       }
-      
+
       // Nếu không tìm thấy, dùng variant đầu tiên
       if (!variant && product.variants && product.variants.length > 0) {
         variant = product.variants[0];
@@ -72,7 +72,7 @@ router.post('/', async (req, res) => {
         console.log('⚠️ No variant found for product:', product.name, 'variants:', product.variants);
         continue;
       }
-      
+
       console.log('✅ Found variant:', variant.name, 'for product:', product.name);
 
       // Lấy stockType từ variant
@@ -81,7 +81,7 @@ router.post('/', async (req, res) => {
       // Kiểm tra kho tài khoản (chỉ khi stockType === 'available')
       const requestedQuantity = item.quantity || 1;
       let availableAccounts = 0;
-      
+
       if (stockType === 'available') {
         availableAccounts = await Account.countDocuments({
           productId: product._id,
@@ -97,7 +97,7 @@ router.post('/', async (req, res) => {
 
       // Kiểm tra xem có cần chuẩn bị hàng không
       const needsPreparation = stockType === 'contact' || (stockType === 'available' && availableAccounts < requestedQuantity);
-      
+
       if (needsPreparation) {
         outOfStockItems.push({
           productName: product.name,
@@ -130,17 +130,23 @@ router.post('/', async (req, res) => {
 
     // Function tính thời gian giao hàng dự kiến (7h - 00h)
     function calculateDeliveryTime() {
+      // Create date with explicit timezone handling using Intl
       const now = new Date();
-      const currentHour = now.getHours();
+
+      // Get hour in Vietnam timezone (UTC+7)
+      const vnTimeStr = now.toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" });
+      const vnDate = new Date(vnTimeStr);
+      const currentHour = vnDate.getHours();
+
       const workStartHour = 7;
       const workEndHour = 24; // 0h = 24h
-      
+
       if (currentHour >= workStartHour && currentHour < workEndHour) {
         // Trong giờ làm việc (7h-00h): giao sau 30 phút
-        return new Date(now.getTime() + 30 * 60 * 1000);
+        return new Date(vnDate.getTime() + 30 * 60 * 1000);
       } else {
         // Ngoài giờ làm việc: giao vào 7h30 sáng hôm sau
-        const tomorrow = new Date(now);
+        const tomorrow = new Date(vnDate);
         tomorrow.setDate(tomorrow.getDate() + 1);
         tomorrow.setHours(7, 30, 0, 0);
         return tomorrow;
@@ -150,7 +156,7 @@ router.post('/', async (req, res) => {
     // Kiểm tra nếu không có sản phẩm nào hợp lệ
     console.log('📊 Order items processed:', orderItems.length, 'items');
     console.log('📊 Out of stock items:', outOfStockItems.length, 'items');
-    
+
     if (orderItems.length === 0) {
       console.error('❌ No valid items in order - all items were skipped!');
       console.error('📋 Original items:', items);
@@ -168,10 +174,10 @@ router.post('/', async (req, res) => {
         hour: '2-digit',
         minute: '2-digit'
       });
-      
-      orderNotes += (orderNotes ? '\n\n' : '') + 
+
+      orderNotes += (orderNotes ? '\n\n' : '') +
         `⚠️ LƯU Ý: Một số sản phẩm hiện tại hết hàng:\n` +
-        outOfStockItems.map(item => 
+        outOfStockItems.map(item =>
           `• ${item.productName} - ${item.variantName}: Cần ${item.requested}, có ${item.available}`
         ).join('\n') +
         `\n\n📦 Thời gian giao hàng dự kiến: ${deliveryTimeStr}` +
@@ -259,7 +265,7 @@ router.get('/', authenticateToken, requireAdmin, async (req, res) => {
   try {
     const { status } = req.query;
     const filter = {};
-    
+
     if (status) {
       filter.paymentStatus = status;
     }
@@ -359,7 +365,7 @@ router.get('/:id', async (req, res) => {
 router.post('/:id/deliver', authenticateToken, requireAdmin, async (req, res) => {
   try {
     const order = await Order.findById(req.params.id);
-    
+
     if (!order) {
       return res.status(404).json({ error: 'Không tìm thấy đơn hàng' });
     }
@@ -426,7 +432,7 @@ router.post('/:id/deliver', authenticateToken, requireAdmin, async (req, res) =>
 router.put('/:id/status', authenticateToken, requireAdmin, async (req, res) => {
   try {
     const { paymentStatus, deliveryStatus } = req.body;
-    
+
     const order = await Order.findById(req.params.id);
     if (!order) {
       return res.status(404).json({ error: 'Không tìm thấy đơn hàng' });
