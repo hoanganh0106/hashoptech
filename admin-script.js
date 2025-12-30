@@ -49,7 +49,7 @@ function setupEventListeners() {
     document.getElementById('orderStatusFilter')?.addEventListener('change', loadOrders);
 
     // Account filters are handled inline with onchange in HTML
-    
+
     // Setup mobile menu
     setupMobileMenu();
 }
@@ -58,7 +58,7 @@ function setupEventListeners() {
 function setupMobileMenu() {
     const toggleBtn = document.getElementById('mobileMenuToggle');
     const sidebar = document.querySelector('.admin-sidebar');
-    
+
     if (!toggleBtn || !sidebar) return;
 
     // Create backdrop
@@ -105,15 +105,15 @@ function setupProductButton() {
         // Xóa event listener cũ nếu có
         const newBtn = btn.cloneNode(true);
         btn.parentNode.replaceChild(newBtn, btn);
-        
+
         // Thêm event listener mới
-        newBtn.addEventListener('click', function(e) {
+        newBtn.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
             console.log('🔥 Button clicked!');
-            
-        // Gọi function thêm sản phẩm
-        showAddProductModalNew();
+
+            // Gọi function thêm sản phẩm
+            showAddProductModalNew();
         });
         console.log('✅ Product button setup complete');
     } else {
@@ -125,7 +125,7 @@ function setupProductButton() {
 let productFormVariants = [];
 
 // Close Product Modal - SIMPLE VERSION
-window.closeProductModal = function() {
+window.closeProductModal = function () {
     console.log('🔴 CLOSE MODAL CALLED');
     const modal = document.getElementById('productModal');
     if (modal) {
@@ -140,16 +140,16 @@ window.closeProductModal = function() {
 // Show Add Product Form
 function showAddProductForm() {
     productFormVariants = []; // Reset
-    
+
     const modal = document.getElementById('productModal');
     const modalBody = document.getElementById('modalBody');
     const closeBtn = document.getElementById('closeModalBtn');
-    
+
     if (!modalBody) {
         showNotification('Lỗi: Không tìm thấy modal', 'error');
         return;
     }
-    
+
     modalBody.innerHTML = `
         <h2 style="margin-bottom: 2rem; color: #333;">🛍️ Thêm Sản Phẩm Mới</h2>
         
@@ -195,30 +195,30 @@ function showAddProductForm() {
             </div>
         </form>
     `;
-    
+
     // Show modal - SIMPLE
     modal.style.display = 'flex';
     modal.classList.add('show');
     console.log('✅ Modal displayed');
-    
+
     // Thêm 1 gói mặc định
     window.addProductVariant();
-    
+
     // Setup buttons và form (sau khi DOM render)
     setTimeout(() => {
         // Form submit
         const form = document.getElementById('productFormMain');
         if (form) {
-            form.onsubmit = function(e) {
+            form.onsubmit = function (e) {
                 e.preventDefault();
                 saveProductMain(e);
             };
         }
-        
+
         // Add variant button
         const btnAddVariant = document.getElementById('btnAddVariant');
         if (btnAddVariant) {
-            btnAddVariant.onclick = function(e) {
+            btnAddVariant.onclick = function (e) {
                 e.preventDefault();
                 window.addProductVariant();
             };
@@ -247,11 +247,11 @@ function saveCurrentProductVariantValues() {
 }
 
 // Add variant (Make global)
-window.addProductVariant = function() {
+window.addProductVariant = function () {
     console.log('➕ Adding variant...');
     // Lưu giá trị trước khi thêm variant mới
     saveCurrentProductVariantValues();
-    
+
     productFormVariants.push({
         name: '',
         duration_value: 1,
@@ -268,19 +268,19 @@ window.addProductVariant = addProductVariant;
 // Render variants
 function renderProductVariants() {
     const container = document.getElementById('variantsListMain');
-    
+
     if (!container) return;
-    
+
     // Lưu giá trị hiện tại trước khi render
     saveCurrentProductVariantValues();
-    
+
     if (productFormVariants.length === 0) {
         container.innerHTML = '<p style="color:#666; padding: 1rem; background: #f7fafc; border-radius: 8px;">Chưa có gói. Click "Thêm gói" để tạo.</p>';
         return;
     }
 
     container.innerHTML = productFormVariants.map((v, i) => `
-        <div style="background: #f7fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 2px solid #e2e8f0;">
+        <div class="variant-item" style="background: #f7fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 2px solid #e2e8f0;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <strong style="color: #333;">Gói ${i + 1}</strong>
                 <button type="button" class="btn btn-danger btn-remove-variant" data-index="${i}" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">
@@ -315,38 +315,38 @@ function renderProductVariants() {
             </div>
         </div>
     `).join('');
-    
+
     // Setup event listeners for all inputs
     document.querySelectorAll('.variant-name').forEach(input => {
-        input.addEventListener('change', function() {
+        input.addEventListener('change', function () {
             const index = parseInt(this.dataset.index);
             productFormVariants[index].name = this.value;
         });
     });
-    
+
     document.querySelectorAll('.variant-price').forEach(input => {
-        input.addEventListener('change', function() {
+        input.addEventListener('change', function () {
             const index = parseInt(this.dataset.index);
             productFormVariants[index].price = parseInt(this.value);
         });
     });
-    
+
     document.querySelectorAll('.variant-duration').forEach(input => {
-        input.addEventListener('change', function() {
+        input.addEventListener('change', function () {
             const index = parseInt(this.dataset.index);
             productFormVariants[index].duration_value = parseInt(this.value);
         });
     });
-    
+
     document.querySelectorAll('.variant-unit').forEach(select => {
-        select.addEventListener('change', function() {
+        select.addEventListener('change', function () {
             const index = parseInt(this.dataset.index);
             productFormVariants[index].duration_unit = this.value;
         });
     });
-    
+
     document.querySelectorAll('.btn-remove-variant').forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function () {
             const index = parseInt(this.dataset.index);
             if (confirm('Xóa gói này?')) {
                 productFormVariants.splice(index, 1);
@@ -437,7 +437,7 @@ async function handleLogin(e) {
             window.authToken = authToken; // Cập nhật window.authToken
             localStorage.setItem('adminToken', authToken);
             currentUser = data.admin;
-            
+
             // Cập nhật authToken trong admin-products.js nếu hàm tồn tại
             try {
                 if (typeof window.updateAuthToken === 'function') {
@@ -446,7 +446,7 @@ async function handleLogin(e) {
             } catch (e) {
                 console.warn('Không thể cập nhật authToken trong admin-products.js:', e);
             }
-            
+
             console.log('Login successful, showing dashboard');
             showDashboard();
             loadDashboardStats();
@@ -527,7 +527,7 @@ async function loadAccountStockStats() {
             // Update stock stats
             const totalStockProducts = document.getElementById('totalStockProducts');
             const totalStockAccounts = document.getElementById('totalStockAccounts');
-            
+
             if (totalStockProducts) {
                 totalStockProducts.textContent = data.stats.totalProducts || 0;
             }
@@ -544,7 +544,7 @@ async function loadAccountStockStats() {
 async function loadAccountsByProduct() {
     const productId = document.getElementById('accountProductFilter')?.value;
     const tbody = document.getElementById('accountsTableBody');
-    
+
     if (!tbody) {
         console.log('accountsTableBody element not found');
         return;
@@ -557,7 +557,7 @@ async function loadAccountsByProduct() {
 
     try {
         tbody.innerHTML = '<tr><td colspan="6" class="text-center">Đang tải...</td></tr>';
-        
+
         const response = await fetch(`${API_BASE}/products/${productId}/accounts`, {
             headers: { 'Authorization': `Bearer ${authToken}` }
         });
@@ -602,7 +602,7 @@ function showDashboard() {
     document.getElementById('loginPage').style.display = 'none';
     document.getElementById('adminDashboard').style.display = 'flex';
     document.getElementById('adminUsername').textContent = currentUser?.username || 'Admin';
-    
+
     // Setup sidebar navigation after showing dashboard
     setupSidebarNavigation();
 }
@@ -636,7 +636,7 @@ function navigateToPage(page) {
     if (pageTitleElement) {
         pageTitleElement.textContent = pageTitle[page] || 'Dashboard';
     }
-    
+
     document.getElementById(`${page}Content`).style.display = 'block';
 
     // Load data for page
@@ -682,13 +682,13 @@ async function loadDashboardStats() {
 
         if (data.success) {
             const stats = data.stats;
-            
+
             // Update dashboard stats with correct element IDs
             const totalProductsEl = document.getElementById('totalProducts');
             const totalOrdersEl = document.getElementById('totalOrders');
             const totalRevenueEl = document.getElementById('totalRevenue');
             const totalAccountsEl = document.getElementById('totalAccounts');
-            
+
             if (totalProductsEl) totalProductsEl.textContent = stats.totalProducts || 0;
             if (totalOrdersEl) totalOrdersEl.textContent = stats.totalOrders || 0;
             if (totalRevenueEl) totalRevenueEl.textContent = formatPrice(stats.totalRevenue) || '0đ';
@@ -742,7 +742,7 @@ async function viewOrder(orderCode) {
         if (data.success) {
             const order = data.order;
             const modalBody = document.getElementById('orderModalBody');
-            
+
             modalBody.innerHTML = `
                 <h2>Chi tiết đơn hàng ${order.order_code}</h2>
                 <div style="margin-top: 1.5rem;">
@@ -819,7 +819,7 @@ async function loadProducts() {
         const data = await response.json();
 
         const grid = document.getElementById('productsList');
-        
+
         if (!grid) {
             console.error('productsList element not found');
             return;
@@ -859,7 +859,7 @@ async function loadProductsForFilter() {
         const data = await response.json();
 
         const select = document.getElementById('accountProductFilter');
-        
+
         // Check if element exists before using it
         if (!select) {
             console.log('accountProductFilter element not found, skipping...');
@@ -879,7 +879,7 @@ async function loadProductsForFilter() {
 async function loadAccountStock() {
     const productId = document.getElementById('accountProductFilter')?.value;
     const tbody = document.getElementById('accountsTableBody');
-    
+
     // Check if required elements exist
     if (!tbody) {
         console.log('accountsTableBody element not found');
@@ -930,7 +930,7 @@ async function loadAccountStock() {
 // Show add account modal
 function showAddAccountModal() {
     const productId = document.getElementById('accountProductFilter')?.value;
-    
+
     if (!productId) {
         showNotification('Vui lòng chọn sản phẩm trước', 'error');
         return;
@@ -1010,7 +1010,7 @@ async function handleChangePassword(e) {
 async function testSepay() {
     try {
         showNotification('Đang test kết nối Sepay...', 'info');
-        
+
         const response = await fetch(`${API_BASE}/test/sepay`, {
             method: 'POST',
             headers: {
@@ -1035,7 +1035,7 @@ async function testSepay() {
 async function testDatabase() {
     try {
         showNotification('Đang test kết nối Database...', 'info');
-        
+
         const response = await fetch(`${API_BASE}/test/database`, {
             method: 'GET',
             headers: {
@@ -1103,10 +1103,10 @@ function showNotification(message, type = 'info') {
 async function testTelegram() {
     try {
         showNotification('Đang test Telegram...', 'info');
-        
+
         const response = await fetch(`${API_BASE}/test/telegram`, {
             method: 'POST',
-            headers: { 
+            headers: {
                 'Authorization': `Bearer ${authToken}`,
                 'Content-Type': 'application/json'
             }
@@ -1128,10 +1128,10 @@ async function testTelegram() {
 async function testEmail() {
     try {
         showNotification('Đang test Email...', 'info');
-        
+
         const response = await fetch(`${API_BASE}/test/email`, {
             method: 'POST',
-            headers: { 
+            headers: {
                 'Authorization': `Bearer ${authToken}`,
                 'Content-Type': 'application/json'
             }
@@ -1208,13 +1208,13 @@ function loadProducts() {
 function toggleDarkMode() {
     const body = document.body;
     const isDark = body.classList.toggle('dark');
-    
+
     // Update icon
     const icon = document.querySelector('.dark-mode-toggle i');
     if (icon) {
         icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
     }
-    
+
     // Save preference
     localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
 }
@@ -1224,7 +1224,7 @@ function toggleDarkMode() {
  */
 function initDarkMode() {
     const darkMode = localStorage.getItem('darkMode');
-    
+
     if (darkMode === 'enabled') {
         document.body.classList.add('dark');
         const icon = document.querySelector('.dark-mode-toggle i');

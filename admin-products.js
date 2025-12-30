@@ -13,7 +13,7 @@ function getAuthToken() {
 }
 
 // Hàm cập nhật authToken (được gọi sau khi login từ admin-script.js)
-window.updateAuthToken = function(token) {
+window.updateAuthToken = function (token) {
     if (token) {
         window.authToken = token;
         localStorage.setItem('adminToken', token);
@@ -37,7 +37,7 @@ async function loadProductsNew() {
         const data = await response.json();
 
         const grid = document.getElementById('productsList');
-        
+
         if (!grid) {
             console.error('productsList element not found');
             return;
@@ -53,10 +53,10 @@ async function loadProductsNew() {
                 }
                 groupedProducts[category].push(product);
             });
-            
+
             // Sắp xếp categories
             const sortedCategories = Object.keys(groupedProducts).sort();
-            
+
             // Render theo Shopee-style: mỗi category một section với horizontal scroll
             grid.innerHTML = sortedCategories.map(category => {
                 const products = groupedProducts[category];
@@ -67,18 +67,18 @@ async function loadProductsNew() {
                         </div>
                         <div class="category-products-scroll">
                             ${products.map(product => {
-                                const minPrice = product.variants.length > 0 
-                                    ? Math.min(...product.variants.map(v => v.price))
-                                    : product.price;
-                                
-                                const priceDisplay = product.variants.length > 1
-                                    ? `Từ ${formatPrice(minPrice)}`
-                                    : formatPrice(minPrice);
-                                
-                                const hiddenBadge = !product.isActive ? '<span style="position:absolute; top:8px; right:8px; background:#ef4444; color:white; padding:4px 8px; border-radius:4px; font-size:0.75rem; font-weight:600;">ẨN</span>' : '';
-                                const hiddenStyle = !product.isActive ? 'opacity:0.6; border:2px solid #fca5a5;' : '';
-                                
-                                return `
+                    const minPrice = product.variants.length > 0
+                        ? Math.min(...product.variants.map(v => v.price))
+                        : product.price;
+
+                    const priceDisplay = product.variants.length > 1
+                        ? `Từ ${formatPrice(minPrice)}`
+                        : formatPrice(minPrice);
+
+                    const hiddenBadge = !product.isActive ? '<span style="position:absolute; top:8px; right:8px; background:#ef4444; color:white; padding:4px 8px; border-radius:4px; font-size:0.75rem; font-weight:600;">ẨN</span>' : '';
+                    const hiddenStyle = !product.isActive ? 'opacity:0.6; border:2px solid #fca5a5;' : '';
+
+                    return `
                                     <div class="product-card-admin" style="${hiddenStyle} position:relative;">
                                         ${hiddenBadge}
                                         ${product.image_url ? `
@@ -110,7 +110,7 @@ async function loadProductsNew() {
                                         </div>
                                     </div>
                                 `;
-                            }).join('')}
+                }).join('')}
                         </div>
                     </div>
                 `;
@@ -130,16 +130,19 @@ async function loadProductsNew() {
 function showAddProductModalNew() {
     currentProductId = null;
     productVariants = [];
-    
+
     const modalBody = document.getElementById('modalBody');
     if (!modalBody) {
         showNotification('Lỗi: Không tìm thấy modal. Vui lòng refresh trang.', 'error');
         console.error('Modal body not found!');
         return;
     }
-    
+
     modalBody.innerHTML = getProductFormHTML();
-    
+    // Render variants (none initially) and apply modal action styles
+    renderVariants();
+    applyProductModalActionStyle();
+
     // Show modal
     const modal = document.getElementById('productModal');
     modal.style.display = 'flex';
@@ -157,7 +160,7 @@ function closeProductModal() {
     modal.style.visibility = 'hidden';
     modal.style.opacity = '0';
     modal.classList.remove('show', 'active');
-    
+
     // Reset form
     currentProductId = null;
     productVariants = [];
@@ -201,8 +204,14 @@ async function editProductNew(id) {
         modal.style.visibility = 'visible';
         modal.style.opacity = '1';
         modal.classList.add('show', 'active');
-        
+
         renderVariants();
+        applyProductModalActionStyle();
+        // Focus product name for convenience
+        setTimeout(() => {
+            const nameEl = document.getElementById('productName');
+            if (nameEl) nameEl.focus();
+        }, 50);
     } catch (error) {
         console.error('Edit product error:', error);
         showNotification('Lỗi tải thông tin sản phẩm', 'error');
@@ -215,7 +224,7 @@ async function editProductNew(id) {
 function getProductFormHTML(product = null) {
     // Map imageUrl từ backend sang image_url cho frontend
     const imageUrl = product?.image_url || product?.imageUrl || '';
-    
+
     return `
         <h2 style="margin-bottom: 1.5rem; color: #1e293b;">
             <i class="fas fa-${product ? 'edit' : 'plus-circle'}"></i> ${product ? 'Sửa' : 'Thêm'} Sản Phẩm
@@ -251,12 +260,8 @@ function getProductFormHTML(product = null) {
                     🖼️ Hình ảnh & Icon
                 </h3>
                 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
-                    <div class="form-group" style="margin: 0;">
-                        <label style="font-size: 0.875rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.25rem;">Icon/Emoji</label>
-                        <input type="text" id="productIcon" class="form-input" value="${product?.icon || ''}" placeholder="🎬" style="width: 100%; font-size: 1.5rem; text-align: center;">
-                        <small style="color:#64748b; font-size: 0.75rem;">VD: 🎬, 🎵, 🎨, 📺</small>
-                    </div>
+                <div style="display: grid; grid-template-columns: 1fr; gap: 0.75rem;">
+
 
                     <div class="form-group" style="margin: 0;">
                         <label style="font-size: 0.875rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.25rem;">Ảnh sản phẩm</label>
@@ -276,25 +281,42 @@ function getProductFormHTML(product = null) {
                     <h3 style="margin: 0; color: #475569; font-size: 0.95rem; font-weight: 600;">
                         📦 Các Gói/Options
                     </h3>
-                    <button type="button" class="btn btn-secondary" onclick="addVariant()" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
-                        <i class="fas fa-plus"></i> Thêm gói
-                    </button>
-                </div>
-                
                 <div id="variantsList"></div>
             </div>
 
             <!-- Action buttons -->
-            <div class="product-modal-actions" style="display: flex; gap: 0.75rem; position: sticky; bottom: 0; padding: 1rem 0; margin-top: 1rem;">
-                <button type="submit" class="btn btn-primary" style="flex: 1; padding: 0.75rem;">
-                    <i class="fas fa-save"></i> ${product ? 'Cập nhật' : 'Tạo'} sản phẩm
+            <div class="product-modal-actions" style="display: flex; gap: 0.5rem; position: sticky; bottom: 0; padding: 1rem 0; margin-top: 1rem;">
+                <button type="button" class="btn btn-secondary" onclick="addVariant()" style="flex: 0.8; padding: 0.75rem; background-color: #10b981; color: white; border: none;">
+                    <i class="fas fa-plus"></i> Thêm gói
                 </button>
-                <button type="button" class="btn btn-secondary" onclick="closeModal()" style="flex: 0.5; padding: 0.75rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1; padding: 0.75rem;">
+                    <i class="fas fa-save"></i> ${product ? 'Cập nhật' : 'Tạo'}
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal()" style="flex: 0.4; padding: 0.75rem;">
                     <i class="fas fa-times"></i> Hủy
                 </button>
             </div>
         </form>
     `;
+}
+
+/**
+ * Apply dynamic styling for the modal action bar to avoid hard white background
+ * Works on both add and edit modal flows and respects dark mode
+ */
+function applyProductModalActionStyle() {
+    const actions = document.querySelector('.product-modal-actions');
+    if (!actions) return;
+
+    // Default (light)
+    actions.style.background = 'rgba(255,255,255,0.92)';
+    actions.style.borderTop = '1px solid rgba(226,232,240,0.8)';
+
+    // If dark mode is enabled on body, adjust
+    if (document.body && document.body.classList.contains('dark')) {
+        actions.style.background = 'linear-gradient(180deg, rgba(15,23,42,0.0), rgba(15,23,42,0.0))';
+        actions.style.borderTop = '1px solid rgba(71,85,105,0.35)';
+    }
 }
 
 /**
@@ -350,17 +372,17 @@ async function uploadProductImage() {
         if (data.success && data.imageUrl) {
             const imageUrlInput = document.getElementById('productImageUrl');
             const imagePreview = document.getElementById('imagePreview');
-            
+
             if (imageUrlInput) {
                 imageUrlInput.value = data.imageUrl;
             }
-            
+
             if (imagePreview) {
                 imagePreview.innerHTML = `
                     <img src="${data.imageUrl}" style="max-width:200px; border-radius:8px;">
                 `;
             }
-            
+
             showNotification('Upload ảnh thành công! (CDN sẽ tự động cache)', 'success');
             console.log('✅ Image URL:', data.imageUrl);
         } else {
@@ -378,7 +400,7 @@ async function uploadProductImage() {
 function addVariant() {
     // Lưu dữ liệu hiện tại trước khi thêm variant mới
     updateVariantsFromForm();
-    
+
     const variant = {
         id: Date.now(),
         name: '',
@@ -401,7 +423,7 @@ function renderVariants() {
         container.innerHTML = '<p style="color:#666;">Chưa có gói nào. Click "Thêm gói" để tạo.</p>';
         return;
     }
-    
+
     console.log('Rendering variants:', productVariants);
 
     container.innerHTML = productVariants.map((v, index) => `
@@ -487,10 +509,10 @@ async function saveProduct(e) {
     const name = document.getElementById('productName').value.trim();
     const category = document.getElementById('productCategory').value.trim();
     const description = document.getElementById('productDescription').value.trim();
-    const icon = document.getElementById('productIcon').value.trim();
+    const icon = '';
     const image_url = document.getElementById('productImageUrl')?.value.trim() || '';
     const features = []; // Không còn tính năng
-    
+
     console.log('Saving product with imageUrl:', image_url); // Debug log
 
     // Validation
@@ -525,13 +547,13 @@ async function saveProduct(e) {
         variants: productVariants,
         status: 'active'
     };
-    
+
     console.log('Product data to save:', productData); // Debug log
 
     try {
         showNotification('Đang lưu...', 'info');
 
-        const url = currentProductId 
+        const url = currentProductId
             ? `${getApiBase()}/products/${currentProductId}`
             : `${getApiBase()}/products`;
 

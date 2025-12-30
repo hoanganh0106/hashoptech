@@ -32,23 +32,25 @@ body {
 
 /* Additional mobile fixes */
 @media (max-width: 768px) {
+
     /* Force all elements to not exceed viewport width - nhưng loại trừ category-products-scroll và product-card */
     * {
         box-sizing: border-box !important;
     }
-    
+
     /* Prevent any element from causing horizontal scroll */
-    body, html {
+    body,
+    html {
         overflow-x: hidden !important;
         max-width: 100vw !important;
     }
-    
+
     /* Loại trừ category-products-scroll khỏi max-width rule */
     .category-products-scroll,
     .category-products-scroll * {
         max-width: none !important;
     }
-    
+
     .product-card {
         max-width: 160px !important;
     }
@@ -75,7 +77,8 @@ body {
     background-color: var(--background-color);
     overflow-x: hidden;
     transition: background-color 0.3s ease, color 0.3s ease;
-    padding-top: 70px; /* Space for fixed header - giảm xuống để sát hơn */
+    padding-top: 70px;
+    /* Space for fixed header - giảm xuống để sát hơn */
     margin: 0;
 }
 
@@ -86,7 +89,8 @@ body {
     width: 100%;
     overflow-x: hidden;
     position: relative;
-    z-index: 2; /* ensure content sits above the star layers */
+    z-index: 2;
+    /* ensure content sits above the star layers */
 }
 
 .header {
@@ -194,7 +198,7 @@ body {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2),
-                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(139, 92, 246, 0.3);
     color: #fff;
     transform: translateY(-2px);
@@ -202,7 +206,9 @@ body {
 
 /* Mobile-only helper class (hidden on desktop) */
 @media (min-width: 769px) {
-    .mobile-only { display: none !important; }
+    .mobile-only {
+        display: none !important;
+    }
 }
 
 @media (max-width: 768px) {
@@ -219,14 +225,15 @@ body {
         -webkit-backdrop-filter: blur(10px);
         border: 1px solid rgba(139, 92, 246, 0.3);
         box-shadow: 0 2px 8px rgba(139, 92, 246, 0.2),
-                    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            inset 0 1px 1px rgba(255, 255, 255, 0.1);
         white-space: nowrap;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     .mobile-only:hover {
         background: rgba(139, 92, 246, 0.25);
         box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3),
-                    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            inset 0 1px 1px rgba(255, 255, 255, 0.15);
         transform: translateY(-2px);
     }
 }
@@ -272,8 +279,10 @@ body {
     display: flex;
     align-items: center;
     contain: paint;
-    margin-top: -70px; /* Kéo hero lên sát header */
-    padding-top: calc(3rem + 70px); /* Bù lại padding để content không bị che */
+    margin-top: -70px;
+    /* Kéo hero lên sát header */
+    padding-top: calc(3rem + 70px);
+    /* Bù lại padding để content không bị che */
 }
 
 /* Tech Pattern Background */
@@ -283,7 +292,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background-image: 
+    background-image:
         linear-gradient(rgba(99, 102, 241, 0.02) 1px, transparent 1px),
         linear-gradient(90deg, rgba(99, 102, 241, 0.02) 1px, transparent 1px);
     background-size: 30px 30px;
@@ -352,6 +361,7 @@ body {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -359,10 +369,13 @@ body {
 }
 
 @keyframes pulse {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 0.06;
         transform: translateY(-50%) scale(1);
     }
+
     50% {
         opacity: 0.1;
         transform: translateY(-50%) scale(1.05);
@@ -387,30 +400,31 @@ body::after {
     width: 200%;
     height: 200%;
     background: radial-gradient(2px 2px at 20px 30px, #ffffff 80%, transparent),
-                radial-gradient(1.5px 1.5px at 150px 80px, #a3b9ff 80%, transparent),
-                radial-gradient(2px 2px at 250px 120px, #7fa4ff 80%, transparent),
-                radial-gradient(1px 1px at 350px 200px, #ffffff 70%, transparent),
-                radial-gradient(1.5px 1.5px at 450px 300px, #99bbff 80%, transparent),
-                radial-gradient(2px 2px at 50px 160px, #ffffff 80%, transparent),
-                radial-gradient(1px 1px at 180px 240px, #a3b9ff 80%, transparent),
-                radial-gradient(1.5px 1.5px at 320px 60px, #7fa4ff 80%, transparent),
-                radial-gradient(2px 2px at 420px 180px, #ffffff 70%, transparent),
-                radial-gradient(1px 1px at 280px 380px, #99bbff 80%, transparent),
-                radial-gradient(1.5px 1.5px at 80px 320px, #a3b9ff 80%, transparent),
-                radial-gradient(2px 2px at 380px 260px, #7fa4ff 80%, transparent),
-                radial-gradient(1px 1px at 120px 400px, #ffffff 80%, transparent),
-                radial-gradient(1.5px 1.5px at 360px 140px, #99bbff 80%, transparent),
-                radial-gradient(2px 2px at 480px 360px, #a3b9ff 80%, transparent),
-                radial-gradient(1px 1px at 220px 100px, #ffffff 70%, transparent),
-                radial-gradient(1.5px 1.5px at 440px 280px, #7fa4ff 80%, transparent),
-                radial-gradient(2px 2px at 160px 340px, #99bbff 80%, transparent),
-                radial-gradient(1px 1px at 300px 40px, #a3b9ff 80%, transparent),
-                radial-gradient(1.5px 1.5px at 60px 200px, #ffffff 80%, transparent);
+        radial-gradient(1.5px 1.5px at 150px 80px, #a3b9ff 80%, transparent),
+        radial-gradient(2px 2px at 250px 120px, #7fa4ff 80%, transparent),
+        radial-gradient(1px 1px at 350px 200px, #ffffff 70%, transparent),
+        radial-gradient(1.5px 1.5px at 450px 300px, #99bbff 80%, transparent),
+        radial-gradient(2px 2px at 50px 160px, #ffffff 80%, transparent),
+        radial-gradient(1px 1px at 180px 240px, #a3b9ff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 320px 60px, #7fa4ff 80%, transparent),
+        radial-gradient(2px 2px at 420px 180px, #ffffff 70%, transparent),
+        radial-gradient(1px 1px at 280px 380px, #99bbff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 80px 320px, #a3b9ff 80%, transparent),
+        radial-gradient(2px 2px at 380px 260px, #7fa4ff 80%, transparent),
+        radial-gradient(1px 1px at 120px 400px, #ffffff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 360px 140px, #99bbff 80%, transparent),
+        radial-gradient(2px 2px at 480px 360px, #a3b9ff 80%, transparent),
+        radial-gradient(1px 1px at 220px 100px, #ffffff 70%, transparent),
+        radial-gradient(1.5px 1.5px at 440px 280px, #7fa4ff 80%, transparent),
+        radial-gradient(2px 2px at 160px 340px, #99bbff 80%, transparent),
+        radial-gradient(1px 1px at 300px 40px, #a3b9ff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 60px 200px, #ffffff 80%, transparent);
     background-repeat: repeat;
     background-size: 700px 700px;
     animation: moveStars 30s linear infinite;
     pointer-events: none;
-    z-index: 0; /* below content but above page background */
+    z-index: 0;
+    /* below content but above page background */
     will-change: transform;
 }
 
@@ -444,25 +458,25 @@ header,
     width: 200%;
     height: 200%;
     background: radial-gradient(2px 2px at 20px 30px, #ffffff 80%, transparent),
-                radial-gradient(1.5px 1.5px at 150px 80px, #a3b9ff 80%, transparent),
-                radial-gradient(2px 2px at 250px 120px, #7fa4ff 80%, transparent),
-                radial-gradient(1px 1px at 350px 200px, #ffffff 70%, transparent),
-                radial-gradient(1.5px 1.5px at 450px 300px, #99bbff 80%, transparent),
-                radial-gradient(2px 2px at 50px 160px, #ffffff 80%, transparent),
-                radial-gradient(1px 1px at 180px 240px, #a3b9ff 80%, transparent),
-                radial-gradient(1.5px 1.5px at 320px 60px, #7fa4ff 80%, transparent),
-                radial-gradient(2px 2px at 420px 180px, #ffffff 70%, transparent),
-                radial-gradient(1px 1px at 280px 380px, #99bbff 80%, transparent),
-                radial-gradient(1.5px 1.5px at 80px 320px, #a3b9ff 80%, transparent),
-                radial-gradient(2px 2px at 380px 260px, #7fa4ff 80%, transparent),
-                radial-gradient(1px 1px at 120px 400px, #ffffff 80%, transparent),
-                radial-gradient(1.5px 1.5px at 360px 140px, #99bbff 80%, transparent),
-                radial-gradient(2px 2px at 480px 360px, #a3b9ff 80%, transparent),
-                radial-gradient(1px 1px at 220px 100px, #ffffff 70%, transparent),
-                radial-gradient(1.5px 1.5px at 440px 280px, #7fa4ff 80%, transparent),
-                radial-gradient(2px 2px at 160px 340px, #99bbff 80%, transparent),
-                radial-gradient(1px 1px at 300px 40px, #a3b9ff 80%, transparent),
-                radial-gradient(1.5px 1.5px at 60px 200px, #ffffff 80%, transparent);
+        radial-gradient(1.5px 1.5px at 150px 80px, #a3b9ff 80%, transparent),
+        radial-gradient(2px 2px at 250px 120px, #7fa4ff 80%, transparent),
+        radial-gradient(1px 1px at 350px 200px, #ffffff 70%, transparent),
+        radial-gradient(1.5px 1.5px at 450px 300px, #99bbff 80%, transparent),
+        radial-gradient(2px 2px at 50px 160px, #ffffff 80%, transparent),
+        radial-gradient(1px 1px at 180px 240px, #a3b9ff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 320px 60px, #7fa4ff 80%, transparent),
+        radial-gradient(2px 2px at 420px 180px, #ffffff 70%, transparent),
+        radial-gradient(1px 1px at 280px 380px, #99bbff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 80px 320px, #a3b9ff 80%, transparent),
+        radial-gradient(2px 2px at 380px 260px, #7fa4ff 80%, transparent),
+        radial-gradient(1px 1px at 120px 400px, #ffffff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 360px 140px, #99bbff 80%, transparent),
+        radial-gradient(2px 2px at 480px 360px, #a3b9ff 80%, transparent),
+        radial-gradient(1px 1px at 220px 100px, #ffffff 70%, transparent),
+        radial-gradient(1.5px 1.5px at 440px 280px, #7fa4ff 80%, transparent),
+        radial-gradient(2px 2px at 160px 340px, #99bbff 80%, transparent),
+        radial-gradient(1px 1px at 300px 40px, #a3b9ff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 60px 200px, #ffffff 80%, transparent);
     background-repeat: repeat;
     background-size: 500px 500px;
     animation: moveStars 24s linear infinite;
@@ -488,6 +502,7 @@ header,
     from {
         transform: translate(0, 0);
     }
+
     to {
         transform: translate(-250px, -250px);
     }
@@ -499,23 +514,23 @@ header,
         padding: 2.5rem 0;
         min-height: 260px;
     }
-    
+
     .hero-title {
         font-size: 1.8rem;
         margin-bottom: 0.75rem;
     }
-    
+
     .hero-subtitle {
         font-size: 1rem;
         margin-bottom: 0;
     }
-    
+
     .hero-tech-icon {
         font-size: 3.5rem;
         right: -5%;
         opacity: 0.5;
     }
-    
+
     .hero-glow {
         width: 300px;
         height: 300px;
@@ -528,15 +543,15 @@ header,
         padding: 2rem 0;
         min-height: 240px;
     }
-    
+
     .hero-title {
         font-size: 1.5rem;
     }
-    
+
     .hero-subtitle {
         font-size: 0.9rem;
     }
-    
+
     .hero-tech-icon {
         font-size: 2.5rem;
     }
@@ -623,13 +638,14 @@ header,
     .products .search-container {
         margin: 1.25rem 0 1.75rem 0;
     }
-    
+
     .search-box {
         padding: 0.75rem 1rem;
     }
-    
+
     .search-box input {
-        font-size: 16px; /* Prevent iOS zoom */
+        font-size: 16px;
+        /* Prevent iOS zoom */
     }
 }
 
@@ -637,21 +653,21 @@ header,
     .products .search-container {
         margin: 1rem 0 1.5rem 0;
     }
-    
+
     .search-box {
         padding: 0.7rem 0.9rem;
         gap: 0.7rem;
     }
-    
+
     .search-box i.fa-search {
         font-size: 1rem;
     }
-    
+
     .clear-search-btn {
         width: 28px;
         height: 28px;
     }
-    
+
     .clear-search-btn i {
         font-size: 0.75rem;
     }
@@ -711,7 +727,8 @@ header,
 }
 
 .product-description {
-    display: none; /* Hide product description */
+    display: none;
+    /* Hide product description */
 }
 
 .product-card {
@@ -867,6 +884,7 @@ header,
 
 /* Mobile responsive: Make about features horizontal */
 @media (max-width: 768px) {
+
     /* Header Mobile - Fixed Override */
     .header {
         position: fixed !important;
@@ -878,13 +896,13 @@ header,
         z-index: 9999 !important;
         overflow: visible !important;
     }
-    
+
     .header .container {
         position: static !important;
         overflow: visible !important;
         transform: none !important;
     }
-    
+
     .features-grid {
         display: flex;
         flex-direction: row;
@@ -892,24 +910,24 @@ header,
         overflow-x: auto;
         padding: 0 1rem;
     }
-    
+
     .feature-card {
         flex: 1;
         min-width: 0;
         padding: 1.25rem 0.75rem;
         font-size: 0.85rem;
     }
-    
+
     .feature-icon {
         font-size: 2rem !important;
         margin-bottom: 0.5rem !important;
     }
-    
+
     .feature-card h3 {
         font-size: 1rem !important;
         margin-bottom: 0.25rem !important;
     }
-    
+
     .feature-card p {
         font-size: 0.8rem;
         line-height: 1.3;
@@ -1096,12 +1114,15 @@ header,
     overflow-y: auto;
     padding: 1rem;
     /* Hide scrollbar completely but keep scroll functionality */
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE/Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE/Edge */
 }
 
 .cart-items::-webkit-scrollbar {
-    display: none; /* Chrome/Safari */
+    display: none;
+    /* Chrome/Safari */
 }
 
 .cart-item {
@@ -1200,17 +1221,23 @@ header,
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .modal-content {
     background-color: white;
-    padding: 2rem;
+    padding: 1rem 1.5rem;
     border-radius: 12px;
-    max-width: 600px;
+    max-width: 380px;
+    margin-top: 80px;
     width: 90%;
-    max-height: 90vh;
+    max-height: 85vh;
     overflow-y: auto;
     position: relative;
     animation: slideUp 0.3s;
@@ -1221,6 +1248,7 @@ header,
         transform: translateY(50px);
         opacity: 0;
     }
+
     to {
         transform: translateY(0);
         opacity: 1;
@@ -1292,41 +1320,49 @@ header,
 
 /* Mobile - Shopee Style Horizontal Scroll */
 @media (max-width: 768px) {
+
     /* Smaller header controls on mobile */
-    .nav-link { padding: 0.35rem 0.5rem; }
-    .cart-icon { font-size: 1.1rem; padding: 0.3rem; }
+    .nav-link {
+        padding: 0.35rem 0.5rem;
+    }
+
+    .cart-icon {
+        font-size: 1.1rem;
+        padding: 0.3rem;
+    }
+
     .nav-menu {
         display: none;
     }
-    
+
     .hero-title {
         font-size: 2rem;
     }
-    
+
     .hero-subtitle {
         font-size: 1rem;
     }
-    
+
     /* Products Grid Mobile - Shopee Style với horizontal scroll */
     .products-grid {
         gap: 2rem;
         padding: 0.5rem 0;
     }
-    
+
     .category-section {
         margin-bottom: 2rem;
     }
-    
+
     .category-header {
         padding: 0 1rem;
         margin-bottom: 0.75rem;
     }
-    
+
     .category-title {
         font-size: 1.2rem;
         font-weight: 700;
     }
-    
+
     /* Horizontal Scroll Container cho Mobile - SHOPEE STYLE */
     .category-products-scroll {
         display: flex !important;
@@ -1338,33 +1374,36 @@ header,
         padding: 0 1rem 0.5rem 1rem;
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
-        scrollbar-width: none; /* Firefox */
-        -ms-overflow-style: none; /* IE/Edge */
+        scrollbar-width: none;
+        /* Firefox */
+        -ms-overflow-style: none;
+        /* IE/Edge */
         align-items: flex-start;
         width: 100%;
         max-width: 100vw;
         margin-left: 0;
         margin-right: 0;
     }
-    
+
     .category-products-scroll::-webkit-scrollbar {
-        display: none; /* Chrome/Safari */
+        display: none;
+        /* Chrome/Safari */
     }
-    
+
     /* Đảm bảo container category-section không block scroll */
     .category-section {
         width: 100%;
         max-width: 100%;
         overflow: visible !important;
     }
-    
+
     /* Đảm bảo products-grid không block scroll */
     .products-grid {
         overflow: visible !important;
         width: 100%;
         max-width: 100%;
     }
-    
+
     /* Card cố định kích thước trên mobile - SHOPEE STYLE */
     .product-card {
         width: 160px !important;
@@ -1377,7 +1416,7 @@ header,
         display: flex !important;
         flex-direction: column !important;
     }
-    
+
     .product-card img {
         width: 100%;
         aspect-ratio: 1;
@@ -1386,7 +1425,7 @@ header,
         background: #f8f9fa;
         border-radius: 8px;
     }
-    
+
     .product-image {
         width: 100%;
         aspect-ratio: 1;
@@ -1397,7 +1436,7 @@ header,
         flex-shrink: 0;
         border-radius: 8px;
     }
-    
+
     .product-info {
         padding: 0.6rem 0.5rem;
         display: flex;
@@ -1407,13 +1446,15 @@ header,
         min-height: 0;
         overflow: hidden;
     }
-    
+
     .product-name {
         font-size: 0.85rem;
-        height: 2.6em; /* 2 dòng với line-height 1.3 */
+        height: 2.6em;
+        /* 2 dòng với line-height 1.3 */
         overflow: hidden;
         display: -webkit-box;
-        line-clamp: 2; /* standard */
+        line-clamp: 2;
+        /* standard */
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         text-overflow: ellipsis;
@@ -1422,7 +1463,7 @@ header,
         margin: 0;
         text-align: center;
     }
-    
+
     .product-price {
         font-size: 0.95rem;
         font-weight: 700;
@@ -1430,7 +1471,7 @@ header,
         white-space: nowrap;
         margin: 0;
     }
-    
+
     .product-footer {
         display: flex;
         flex-direction: column;
@@ -1439,7 +1480,7 @@ header,
         margin-top: auto;
         padding-top: 0.4rem;
     }
-    
+
     .btn-add-cart {
         padding: 0.4rem 0.8rem;
         font-size: 0.75rem;
@@ -1448,20 +1489,20 @@ header,
         text-align: center;
         min-height: 32px;
     }
-    
+
     .cart-sidebar {
         width: 100%;
         right: -100%;
     }
-    
+
     .footer .container {
         flex-direction: column;
         gap: 1rem;
     }
-    
+
     .modal-content {
         width: 95%;
-        padding: 1.5rem;
+        padding: 1.25rem;
     }
 }
 
@@ -1470,31 +1511,31 @@ header,
     .section-title {
         font-size: 1.75rem;
     }
-    
+
     .category-title {
         font-size: 1.1rem;
     }
-    
+
     /* Card vẫn giữ kích thước cố định 160px */
     .product-card {
         width: 160px !important;
         min-width: 160px !important;
         max-width: 160px !important;
     }
-    
+
     .product-card .product-info {
         padding: 0.5rem;
     }
-    
+
     .product-name {
         font-size: 0.8rem;
         height: 2.5em;
     }
-    
+
     .product-price {
         font-size: 0.9rem;
     }
-    
+
     .product-card img {
         width: 100%;
         aspect-ratio: 1;
@@ -1503,7 +1544,7 @@ header,
         background: #f8f9fa;
         border-radius: 8px;
     }
-    
+
     .product-image {
         width: 100%;
         aspect-ratio: 1;
@@ -1511,27 +1552,28 @@ header,
         flex-shrink: 0;
         border-radius: 8px;
     }
-    
+
     .btn-add-cart {
         font-size: 0.7rem;
         padding: 0.35rem 0.7rem;
         min-height: 30px;
     }
-    
+
     /* Enhanced category filter for very small screens */
     .category-filter {
         padding: 0.5rem 0.75rem;
-        margin: 0 -10px 1rem -10px; /* Extend to screen edges */
+        margin: 0 -10px 1rem -10px;
+        /* Extend to screen edges */
         gap: 0.25rem;
         border-radius: 0;
         justify-content: flex-start;
     }
-    
+
     .category-filter::before,
     .category-filter::after {
         width: 15px;
     }
-    
+
     .category-btn {
         padding: 0.35rem 0.6rem;
         font-size: 0.7rem;
@@ -1540,7 +1582,7 @@ header,
         min-width: fit-content;
         white-space: nowrap;
     }
-    
+
     .category-btn i {
         font-size: 0.7rem;
     }
@@ -1664,9 +1706,11 @@ html {
         transform: scale(0);
         opacity: 0;
     }
+
     50% {
         transform: scale(1.1);
     }
+
     100% {
         transform: scale(1);
         opacity: 1;
@@ -1683,22 +1727,22 @@ html {
         bottom: 20px;
         right: 20px;
     }
-    
+
     .contact-toggle {
         width: 50px;
         height: 50px;
         font-size: 1.5rem;
     }
-    
+
     .contact-buttons {
         bottom: 70px;
     }
-    
+
     .contact-btn {
         padding: 10px 16px;
         font-size: 0.9rem;
     }
-    
+
     .contact-btn i {
         font-size: 1.3rem;
     }
@@ -1782,7 +1826,9 @@ html {
     align-items: center;
 }
 
-.category-count { display: none; }
+.category-count {
+    display: none;
+}
 
 /* Category Section */
 .category-section {
@@ -1839,7 +1885,8 @@ html {
 }
 
 .category-nav-btn {
-    display: none; /* Hidden by default, shown on desktop */
+    display: none;
+    /* Hidden by default, shown on desktop */
     width: 40px;
     height: 40px;
     min-width: 40px;
@@ -1865,13 +1912,15 @@ html {
 }
 
 .category-nav-btn:disabled {
-    display: none; /* Hide arrows when no scroll available */
+    display: none;
+    /* Hide arrows when no scroll available */
 }
 
 /* Category Products Scroll Container - Desktop Horizontal Scroll */
 .category-products-scroll {
     display: flex;
-    flex-wrap: nowrap; /* Prevent wrapping */
+    flex-wrap: nowrap;
+    /* Prevent wrapping */
     gap: 1rem;
     overflow-x: auto;
     scroll-behavior: smooth;
@@ -1888,11 +1937,12 @@ html {
 
 /* Desktop: Horizontal scroll like iPad Air (smooth scrolling without arrows) */
 @media (min-width: 1024px) {
+
     /* Hide nav arrows on desktop, use pure horizontal scroll like iPad Air */
     .category-nav-btn {
         display: none;
     }
-    
+
     .category-products-scroll {
         overflow-x: auto;
         overflow-y: hidden;
@@ -1909,15 +1959,15 @@ html {
     }
 
     .category-products-scroll::-webkit-scrollbar-thumb {
-        background: rgba(129,140,248,0.25);
+        background: rgba(129, 140, 248, 0.25);
         border-radius: 8px;
     }
 
     .category-products-scroll::-webkit-scrollbar-track {
-        background: rgba(0,0,0,0.05);
+        background: rgba(0, 0, 0, 0.05);
         border-radius: 8px;
     }
-    
+
     /* Remove gradient overlay */
     .category-scroll-wrapper::before {
         display: none;
@@ -1934,6 +1984,7 @@ html {
 
 /* Tablet: Keep grid layout for tablets */
 @media (min-width: 768px) and (max-width: 1023px) {
+
     /* Category horizontal scroll wrapper (each category row scrolls horizontally) */
     .category-products-scroll {
         display: flex;
@@ -1959,7 +2010,7 @@ html {
     }
 
     .category-products-scroll::-webkit-scrollbar-thumb {
-        background: rgba(129,140,248,0.25);
+        background: rgba(129, 140, 248, 0.25);
         border-radius: 8px;
     }
 
@@ -1971,15 +2022,16 @@ html {
         max-width: 160px !important;
         scroll-snap-align: start;
     }
-    
+
     .category-nav-btn {
-        display: none; /* No arrows on tablet */
+        display: none;
+        /* No arrows on tablet */
     }
-    
+
     .category-scroll-wrapper::before {
         display: none;
     }
-    
+
     .category-see-all {
         font-size: 0.85rem;
         padding: 0.4rem 0.8rem;
@@ -2018,7 +2070,8 @@ html {
     height: auto;
     display: flex;
     flex-direction: column;
-    flex-shrink: 0; /* Prevent shrinking in flex container */
+    flex-shrink: 0;
+    /* Prevent shrinking in flex container */
 }
 
 .product-card:hover {
@@ -2029,32 +2082,39 @@ html {
 /* Product Image - Vuông với tùy chọn object-fit */
 .product-card img {
     width: 100%;
-    aspect-ratio: 1; /* Tạo tỷ lệ vuông 1:1 cho ảnh */
+    aspect-ratio: 1;
+    /* Tạo tỷ lệ vuông 1:1 cho ảnh */
     object-position: center;
     transition: all 0.3s ease;
 }
 
 /* Các tùy chọn object-fit */
 .product-card img[style*="object-fit: cover"] {
-    object-fit: cover; /* Cắt ảnh để vừa khung */
+    object-fit: cover;
+    /* Cắt ảnh để vừa khung */
 }
 
 .product-card img[style*="object-fit: contain"] {
-    object-fit: contain; /* Hiển thị toàn bộ ảnh */
-    background: #f8f9fa; /* Background cho khoảng trống */
+    object-fit: contain;
+    /* Hiển thị toàn bộ ảnh */
+    background: #f8f9fa;
+    /* Background cho khoảng trống */
 }
 
 .product-card img[style*="object-fit: fill"] {
-    object-fit: fill; /* Kéo giãn ảnh vừa khung */
+    object-fit: fill;
+    /* Kéo giãn ảnh vừa khung */
 }
 
 .product-card img[style*="object-fit: scale-down"] {
-    object-fit: scale-down; /* Thu nhỏ nếu cần */
+    object-fit: scale-down;
+    /* Thu nhỏ nếu cần */
 }
 
 .product-image {
     width: 100%;
-    aspect-ratio: 1; /* Tạo tỷ lệ vuông 1:1 cho emoji */
+    aspect-ratio: 1;
+    /* Tạo tỷ lệ vuông 1:1 cho emoji */
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     display: flex;
     align-items: center;
@@ -2079,10 +2139,12 @@ html {
     color: var(--dark-color);
     text-align: center;
     line-height: 1.3;
-    height: 2.6em; /* 2 dòng với line-height 1.3 */
+    height: 2.6em;
+    /* 2 dòng với line-height 1.3 */
     overflow: hidden;
     display: -webkit-box;
-    line-clamp: 2; /* standard */
+    line-clamp: 2;
+    /* standard */
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     text-overflow: ellipsis;
@@ -2274,38 +2336,39 @@ html {
         margin: 1.5rem 0;
         border-radius: 12px;
     }
-    
+
     .search-box {
         padding: 0.75rem 1rem;
         border-radius: 8px;
     }
-    
+
     .search-box input {
-        font-size: 16px; /* Prevent zoom on iOS */
+        font-size: 16px;
+        /* Prevent zoom on iOS */
     }
-    
+
     .search-stats {
         font-size: 0.85rem;
         margin-top: 0.75rem;
     }
-    
+
     .no-results {
         padding: 3rem 1.5rem;
         margin: 1.5rem 0;
     }
-    
+
     .no-results i {
         font-size: 3rem;
     }
-    
+
     .no-results h3 {
         font-size: 1.25rem;
     }
-    
+
     .no-results p {
         font-size: 0.9rem;
     }
-    
+
     /* Header Search Mobile */
     .header-search {
         margin-top: 0.75rem;
@@ -2313,63 +2376,67 @@ html {
         width: 100%;
         box-sizing: border-box;
     }
-    
+
     .header-search .search-box {
         padding: 0.5rem 0.6rem;
         border-radius: 8px;
         width: 100%;
         box-sizing: border-box;
-        min-width: 0; /* Allow flex items to shrink */
+        min-width: 0;
+        /* Allow flex items to shrink */
     }
-    
+
     .header-search .search-box input {
-        font-size: 16px; /* Prevent zoom on iOS */
-        min-width: 0; /* Allow input to shrink */
+        font-size: 16px;
+        /* Prevent zoom on iOS */
+        min-width: 0;
+        /* Allow input to shrink */
         flex: 1;
     }
-    
+
     .header-search .search-stats {
         font-size: 0.75rem;
         margin-top: 0.4rem;
         word-wrap: break-word;
         overflow-wrap: break-word;
     }
-    
+
     .header-search .clear-search-btn {
         width: 22px;
         height: 22px;
-        flex-shrink: 0; /* Don't shrink the button */
+        flex-shrink: 0;
+        /* Don't shrink the button */
     }
-    
+
     .header-search .clear-search-btn i {
         font-size: 0.65rem;
     }
-    
+
     /* Category Mobile Styles */
     .category-section {
         margin-bottom: 2rem;
     }
-    
+
     .category-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.5rem;
         margin-bottom: 1rem;
     }
-    
+
     .category-title {
         font-size: 1.25rem;
     }
-    
+
     .category-count {
         font-size: 0.8rem;
         padding: 0.2rem 0.6rem;
     }
-    
-    
+
+
     /* Product card styles đã được định nghĩa ở phần responsive design chính */
     /* Không cần override lại ở đây để tránh conflict */
-    
+
     /* Category Filter Mobile */
     .category-filter {
         padding: 0.75rem;
@@ -2383,14 +2450,16 @@ html {
         scroll-behavior: smooth;
         background: rgba(30, 41, 59, 0.8);
         position: relative;
-        justify-content: flex-start; /* Start from left, not center */
+        justify-content: flex-start;
+        /* Start from left, not center */
         align-items: center;
     }
-    
+
     .category-filter::before {
-        display: none; /* No left gradient */
+        display: none;
+        /* No left gradient */
     }
-    
+
     .category-filter::after {
         content: '';
         position: absolute;
@@ -2402,19 +2471,20 @@ html {
         pointer-events: none;
         z-index: 1;
     }
-    
+
     /* Ensure first button (Tất cả) is fully visible */
-    .category-filter > .category-btn:first-child {
-        margin-left: 0; /* No extra margin needed */
+    .category-filter>.category-btn:first-child {
+        margin-left: 0;
+        /* No extra margin needed */
     }
-    
+
     #categoryButtons {
         flex-direction: row;
         flex-wrap: nowrap;
         gap: 0.375rem;
         display: flex;
     }
-    
+
     .category-btn {
         padding: 0.4rem 0.75rem;
         font-size: 0.75rem;
@@ -2425,15 +2495,16 @@ html {
         position: relative;
         z-index: 2;
     }
-    
+
     /* Ensure container doesn't overflow - nhưng cho phép scroll trong category-products-scroll */
     .container {
-        padding: 0 10px; /* Further reduce padding on mobile */
+        padding: 0 10px;
+        /* Further reduce padding on mobile */
         max-width: 100%;
         overflow-x: hidden;
         width: 100%;
     }
-    
+
     /* Cho phép horizontal scroll trong category-products-scroll */
     .products-grid,
     .category-section,
@@ -2441,12 +2512,12 @@ html {
         overflow-x: visible !important;
         overflow-y: visible !important;
     }
-    
+
     .category-products-scroll {
         overflow-x: auto !important;
         overflow-y: hidden !important;
     }
-    
+
     /* Fix any potential overflow issues */
     .header {
         position: fixed !important;
@@ -2459,21 +2530,21 @@ html {
         z-index: 9999 !important;
         transform: none !important;
     }
-    
+
     .header .container {
         position: static !important;
         overflow: visible !important;
         transform: none !important;
         z-index: auto !important;
     }
-    
+
     .nav {
         flex-wrap: nowrap;
         min-width: 0;
         width: 100%;
         overflow-x: hidden;
     }
-    
+
     /* Force all elements to respect mobile width */
     .header-search,
     .header-search .search-box,
@@ -2482,7 +2553,7 @@ html {
         width: 100%;
         box-sizing: border-box;
     }
-    
+
     /* Ensure text doesn't cause overflow */
     .header-search .search-stats {
         max-width: 100%;
@@ -2667,13 +2738,13 @@ body.dark .product-image img {
     background: white;
     padding: 2rem;
     border-radius: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 /* Dark mode for post detail */
 body.dark .post-detail-container {
     background: #0f172a;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .post-detail-container h1,
@@ -2720,9 +2791,20 @@ body.dark .post-content {
     margin: 1rem 0;
 }
 
-.post-content h1 { font-size: 2rem; margin: 1.5rem 0 1rem; }
-.post-content h2 { font-size: 1.6rem; margin: 1.25rem 0 0.75rem; }
-.post-content h3 { font-size: 1.3rem; margin: 1rem 0 0.5rem; }
+.post-content h1 {
+    font-size: 2rem;
+    margin: 1.5rem 0 1rem;
+}
+
+.post-content h2 {
+    font-size: 1.6rem;
+    margin: 1.25rem 0 0.75rem;
+}
+
+.post-content h3 {
+    font-size: 1.3rem;
+    margin: 1rem 0 0.5rem;
+}
 
 .post-content ul,
 .post-content ol {
@@ -2730,7 +2812,9 @@ body.dark .post-content {
     margin: 0.75rem 0;
 }
 
-.post-content li { margin: 0.25rem 0; }
+.post-content li {
+    margin: 0.25rem 0;
+}
 
 .post-content blockquote {
     border-left: 4px solid #e2e8f0;
@@ -2794,9 +2878,18 @@ body.dark .post-content td {
     transition: all 0.2s ease;
 }
 
-body.dark .post-item { border-bottom-color: #334155 !important; }
-body.dark .post-item:hover { background: #1e293b !important; }
-body.dark .post-item h3 { color: #60a5fa !important; }
-body.dark .post-item p { color: #94a3b8 !important; }
+body.dark .post-item {
+    border-bottom-color: #334155 !important;
+}
 
+body.dark .post-item:hover {
+    background: #1e293b !important;
+}
 
+body.dark .post-item h3 {
+    color: #60a5fa !important;
+}
+
+body.dark .post-item p {
+    color: #94a3b8 !important;
+}

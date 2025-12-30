@@ -2,9 +2,10 @@ const mongoose = require('mongoose');
 const config = require('./config');
 
 // Debug: đọc biến env thực tế!
-console.log('DEBUG process.env.MONGODB_URI =', process.env.MONGODB_URI);
-console.log('DEBUG process.env.MONGODB_DB_NAME =', process.env.MONGODB_DB_NAME);
-console.log('DEBUG config.mongodb.uri =', config.mongodb.uri);
+// Debug: đọc biến env thực tế!
+// console.log('DEBUG process.env.MONGODB_URI =', process.env.MONGODB_URI); // Hidden for security
+// console.log('DEBUG process.env.MONGODB_DB_NAME =', process.env.MONGODB_DB_NAME);
+// console.log('DEBUG config.mongodb.uri =', config.mongodb.uri); // Hidden for security
 console.log('DEBUG config.mongodb.dbName =', config.mongodb.dbName);
 
 // Kết nối MongoDB
