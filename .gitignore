@@ -8,7 +8,7 @@ yarn.lock
 *.db
 
 # Uploads
-uploads/
+# uploads/
 
 # Logs
 logs/
