@@ -2908,7 +2908,7 @@ body.dark .post-item p {
     color: #94a3b8 !important;
 }
 
-/ *   C a r t   O v e r l a y   &   R e f i n e d   S t y l e s   * /         
+/* Cart Overlay & Refined Styles */
 /* Cart Overlay */
 .cart-overlay {
     position: fixed;
