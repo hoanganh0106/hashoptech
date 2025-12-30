@@ -262,9 +262,9 @@
         </div>
 
         <div class="email-notice">
-            <h3>
+            <h3 id="deliveryHeader">
                 <i class="fas fa-envelope"></i>
-                <span>Thông tin tài khoản <span id="deliveryText">sẽ được gửi qua email</span></span>
+                Thông tin tài khoản sẽ được gửi qua email
             </h3>
 
             <div class="email-highlight" id="emailAddress">
@@ -343,12 +343,12 @@
         // Logic hiển thị theo loại đơn hàng
         const type = urlParams.get('type');
         const emailNotice = document.querySelector('.email-notice');
-        const deliveryText = document.getElementById('deliveryText');
         const stepsContainer = document.querySelector('.steps');
 
         if (type === 'contact') {
             // Trường hợp hàng cần liên hệ / chờ xử lý
-            deliveryText.textContent = 'sẽ được gửi sau khi xử lý';
+            const deliveryHeader = document.getElementById('deliveryHeader');
+            deliveryHeader.innerHTML = '<i class="fas fa-envelope"></i> Thông tin tài khoản sẽ được gửi sau khi xử lý';
 
             // Thay đổi nội dung các bước
             stepsContainer.innerHTML = `
