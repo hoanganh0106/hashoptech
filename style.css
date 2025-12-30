@@ -2906,9 +2906,9 @@ body.dark .post-item h3 {
 
 body.dark .post-item p {
     color: #94a3b8 !important;
-}/ *   C a r t   O v e r l a y   &   R e f i n e d   S t y l e s   * /  
-  
- 
+}
+
+/ *   C a r t   O v e r l a y   &   R e f i n e d   S t y l e s   * /         
 /* Cart Overlay */
 .cart-overlay {
     position: fixed;
@@ -2918,7 +2918,8 @@ body.dark .post-item p {
     height: 100%;
     background: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(2px);
-    z-index: 998; /* Below sidebar (999) */
+    z-index: 999998;
+    /* Highest priority below sidebar */
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
@@ -2933,7 +2934,8 @@ body.dark .post-item p {
 .cart-sidebar {
     width: 380px;
     max-width: 100%;
-    z-index: 999;
+    z-index: 999999;
+    /* Highest priority */
     padding: 0;
     display: flex;
     flex-direction: column;
