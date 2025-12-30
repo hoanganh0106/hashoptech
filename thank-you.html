@@ -264,7 +264,7 @@
         <div class="email-notice">
             <h3>
                 <i class="fas fa-envelope"></i>
-                Thông tin tài khoản sẽ được gửi qua email
+                Thông tin tài khoản <span id="deliveryText">sẽ được gửi qua email</span>
             </h3>
 
             <div class="email-highlight" id="emailAddress">
@@ -285,10 +285,7 @@
                     <div class="step-number">3</div>
                     <div>Mở email để xem thông tin tài khoản chi tiết</div>
                 </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div>Lưu lại thông tin tài khoản và đổi mật khẩu ngay</div>
-                </div>
+                <!-- Step 4 removed -->
             </div>
 
             <p style="margin-top: 15px; font-size: 0.9em; color: #666;">
@@ -341,6 +338,39 @@
                 <i class="fas fa-info-circle"></i>
                 Email: <strong>${email}</strong>
             `;
+        }
+
+        // Logic hiển thị theo loại đơn hàng
+        const type = urlParams.get('type');
+        const emailNotice = document.querySelector('.email-notice');
+        const deliveryText = document.getElementById('deliveryText');
+        const stepsContainer = document.querySelector('.steps');
+
+        if (type === 'contact') {
+            // Trường hợp hàng cần liên hệ / chờ xử lý
+            deliveryText.textContent = 'sẽ được gửi sau khi xử lý';
+
+            // Thay đổi nội dung các bước
+            stepsContainer.innerHTML = `
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>Đơn hàng của bạn đang được xử lý thủ công</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>Chúng tôi sẽ liên hệ lại qua thông tin bạn cung cấp (Zalo/Telegram/Email)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>Thời gian xử lý thường từ <strong>15-30 phút</strong> trong giờ làm việc</div>
+                </div>
+            `;
+
+            // Thay đổi màu sắc thông báo để phân biệt
+            emailNotice.style.background = '#fff3cd';
+            emailNotice.style.borderColor = '#ffeeba';
+            emailNotice.querySelector('h3').style.color = '#856404';
+            emailNotice.querySelector('p').style.color = '#856404';
         }
 
         // Auto redirect về trang chủ sau 30 giây

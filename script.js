@@ -1074,9 +1074,14 @@ function clearCartAndClose() {
 }
 
 // Check order status and redirect to thank you page
-function checkOrderStatus(orderCode, customerEmail) {
-    // Redirect to thank you page with order info
-    const thankYouUrl = `/thank-you?order=${encodeURIComponent(orderCode)}&email=${encodeURIComponent(customerEmail)}`;
+function checkOrderStatus(orderCode, customerEmail, deliveryStatus) {
+    // Determine type based on deliveryStatus
+    // completed -> auto (đã giao xong)
+    // pending/processing -> contact (cần xử lý thêm)
+    const type = (deliveryStatus === 'completed') ? 'auto' : 'contact';
+
+    // Redirect to thank you page with order info & type
+    const thankYouUrl = `/thank-you?order=${encodeURIComponent(orderCode)}&email=${encodeURIComponent(customerEmail)}&type=${type}`;
 
     // Redirect immediately
     window.location.href = thankYouUrl;
@@ -1096,7 +1101,7 @@ function startOrderStatusCheck(orderCode, customerEmail) {
 
             if (data.success && data.order.paymentStatus === 'paid') {
                 clearInterval(checkInterval);
-                checkOrderStatus(orderCode, customerEmail);
+                checkOrderStatus(orderCode, customerEmail, data.order.deliveryStatus);
             }
         } catch (error) {
             console.log('Checking order status...', checkCount);
