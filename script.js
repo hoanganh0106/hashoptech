@@ -693,12 +693,12 @@ function showPaymentInfo(order, payment, deliveryInfo = null) {
                     <p style="margin: 1rem 0 0 0; color: #92400e; font-size: 0.9rem;">
                         Hoặc liên hệ trực tiếp để được hỗ trợ nhanh hơn:
                     </p>
-                    <div style="display: flex; gap: 10px; margin-top: 10px;">
-                        <a href="https://t.me/hoanganh1162" target="_blank" style="flex: 1; padding: 8px 12px; background: #0088cc; color: white; text-decoration: none; border-radius: 6px; text-align: center; font-size: 0.9rem;">
-                            📱 Telegram
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <a href="https://t.me/hoanganh1162" target="_blank" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; background: #0088cc; color: white; text-decoration: none; border-radius: 20px; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;">
+                            <i class="fab fa-telegram"></i> Telegram
                         </a>
-                        <a href="https://facebook.com/HoangAnh.Sw" target="_blank" style="flex: 1; padding: 8px 12px; background: #1877f2; color: white; text-decoration: none; border-radius: 6px; text-align: center; font-size: 0.9rem;">
-                            📘 Facebook
+                        <a href="https://facebook.com/HoangAnh.Sw" target="_blank" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; background: #1877f2; color: white; text-decoration: none; border-radius: 20px; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;">
+                            <i class="fab fa-facebook"></i> Facebook
                         </a>
                     </div>
                 </div>
