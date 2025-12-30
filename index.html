@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,9 +21,10 @@
     <meta name="twitter:description" content="Nền tảng mua bán tài khoản số.">
     <meta name="twitter:image" content="https://hashoptech.me/preview.jpg">
     <link rel="canonical" href="https://hashoptech.me/">
-    <link rel="stylesheet" href="style.css?v=202511090502">
+    <link rel="stylesheet" href="style.css?v=2025123101">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body class="dark">
     <!-- Header -->
     <header class="header starry-bg">
@@ -72,7 +74,7 @@
     <!-- Products Section -->
     <section class="products" id="products">
         <div class="container">
-            
+
             <!-- Category Filter -->
             <div class="category-filter">
                 <button class="category-btn active" data-category="all" onclick="filterByCategory('all')">
@@ -88,13 +90,15 @@
             <div class="search-container">
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="productSearchInputMain" placeholder="Tìm kiếm sản phẩm..." onkeyup="searchProducts()">
-                    <button type="button" id="clearSearchBtnMain" class="clear-search-btn" onclick="clearSearch()" style="display: none;">
+                    <input type="text" id="productSearchInputMain" placeholder="Tìm kiếm sản phẩm..."
+                        onkeyup="searchProducts()">
+                    <button type="button" id="clearSearchBtnMain" class="clear-search-btn" onclick="clearSearch()"
+                        style="display: none;">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
             </div>
-            
+
             <div class="products-grid" id="productsGrid">
                 <!-- Products will be dynamically inserted here -->
             </div>
@@ -137,20 +141,22 @@
             <h2 class="section-title">Liên Hệ</h2>
             <div class="contact-grid">
                 <div class="contact-info" style="max-width: 600px; margin: 0 auto;">
-                    <div class="contact-item" style="cursor: pointer; transition: all 0.3s; padding: 2rem; border-radius: 12px;" 
-                         onclick="window.open('https://t.me/hoanganh1162', '_blank')"
-                         onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 30px rgba(0,136,204,0.3)';"
-                         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)';">
+                    <div class="contact-item"
+                        style="cursor: pointer; transition: all 0.3s; padding: 2rem; border-radius: 12px;"
+                        onclick="window.open('https://t.me/hoanganh1162', '_blank')"
+                        onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 30px rgba(0,136,204,0.3)';"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)';">
                         <i class="fab fa-telegram" style="font-size: 2.5rem; color: #0088cc;"></i>
                         <div>
                             <h4>Telegram</h4>
                             <p style="color: #0088cc; font-weight: 500;">@hoanganh1162</p>
                         </div>
                     </div>
-                    <div class="contact-item" style="cursor: pointer; transition: all 0.3s; padding: 2rem; border-radius: 12px;" 
-                         onclick="window.open('https://facebook.com/HoangAnh.Sw', '_blank')"
-                         onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 30px rgba(24,119,242,0.3)';"
-                         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)';">
+                    <div class="contact-item"
+                        style="cursor: pointer; transition: all 0.3s; padding: 2rem; border-radius: 12px;"
+                        onclick="window.open('https://facebook.com/HoangAnh.Sw', '_blank')"
+                        onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 30px rgba(24,119,242,0.3)';"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)';">
                         <i class="fab fa-facebook" style="font-size: 2.5rem; color: #1877f2;"></i>
                         <div>
                             <h4>Facebook</h4>
@@ -175,7 +181,8 @@
             <a href="https://t.me/hoanganh1162" target="_blank" class="contact-btn telegram-btn" title="Telegram">
                 <i class="fab fa-telegram"></i>
             </a>
-            <a href="https://facebook.com/HoangAnh.Sw" target="_blank" class="contact-btn facebook-btn" title="Facebook">
+            <a href="https://facebook.com/HoangAnh.Sw" target="_blank" class="contact-btn facebook-btn"
+                title="Facebook">
                 <i class="fab fa-facebook"></i>
             </a>
         </div>
@@ -230,9 +237,11 @@
                     <div class="form-group">
                         <label>Email *</label>
                         <input type="email" class="form-input" id="customerEmail" required>
-                        <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 0.75rem; margin-top: 0.5rem; border-radius: 4px;">
+                        <div
+                            style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 0.75rem; margin-top: 0.5rem; border-radius: 4px;">
                             <p style="margin: 0; font-size: 0.9rem; color: #92400e;">
-                                <i class="fas fa-exclamation-triangle" style="color: #f59e0b; margin-right: 0.5rem;"></i>
+                                <i class="fas fa-exclamation-triangle"
+                                    style="color: #f59e0b; margin-right: 0.5rem;"></i>
                                 <strong>Quan trọng:</strong> Vui lòng nhập chính xác email để nhận thông tin tài khoản!
                             </p>
                         </div>
@@ -261,7 +270,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=20250106-1"></script>
+    <script src="script.js?v=2025123101"></script>
 </body>
-</html>
 
+</html>
