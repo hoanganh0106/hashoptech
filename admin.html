@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,9 +9,10 @@
     <meta http-equiv="Expires" content="0">
     <title>Admin Panel - HaShopTech</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="admin-style.css?v=20251113-1">
+    <link rel="stylesheet" href="admin-style.css?v=2025123101">
     <script src="/tinymce/js/tinymce/tinymce.min.js"></script>
 </head>
+
 <body class="dark">
     <!-- Login Page -->
     <div id="loginPage" class="login-page">
@@ -89,7 +91,7 @@
                 <div class="section-header">
                     <h2><i class="fas fa-tachometer-alt"></i> Tổng quan hệ thống</h2>
                 </div>
-                
+
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon">
@@ -100,7 +102,7 @@
                             <p>Tổng sản phẩm</p>
                         </div>
                     </div>
-                    
+
                     <div class="stat-card">
                         <div class="stat-icon">
                             <i class="fas fa-shopping-cart"></i>
@@ -110,7 +112,7 @@
                             <p>Tổng đơn hàng</p>
                         </div>
                     </div>
-                    
+
                     <div class="stat-card">
                         <div class="stat-icon">
                             <i class="fas fa-dollar-sign"></i>
@@ -120,7 +122,7 @@
                             <p>Doanh thu</p>
                         </div>
                     </div>
-                    
+
                     <div class="stat-card">
                         <div class="stat-icon">
                             <i class="fas fa-database"></i>
@@ -148,21 +150,24 @@
                         <i class="fas fa-plus"></i> Thêm sản phẩm
                     </button>
                 </div>
-                
+
                 <!-- Search Bar -->
                 <div class="search-container" style="margin-bottom: 2rem;">
                     <div class="search-box">
                         <i class="fas fa-search"></i>
-                        <input type="text" id="productSearchInput" placeholder="Tìm kiếm sản phẩm..." onkeyup="searchProducts()">
-                        <button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" style="display: none;">
+                        <input type="text" id="productSearchInput" placeholder="Tìm kiếm sản phẩm..."
+                            onkeyup="searchProducts()">
+                        <button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()"
+                            style="display: none;">
                             <i class="fas fa-times"></i>
                         </button>
                     </div>
-                    <div class="search-stats" id="searchStats" style="margin-top: 0.5rem; font-size: 0.875rem; color: #666;">
+                    <div class="search-stats" id="searchStats"
+                        style="margin-top: 0.5rem; font-size: 0.875rem; color: #666;">
                         <!-- Search results count will be shown here -->
                     </div>
                 </div>
-                
+
                 <div id="productsList" class="products-grid">
                     <!-- Products will be loaded here -->
                 </div>
@@ -173,7 +178,7 @@
                 <div class="section-header">
                     <h2><i class="fas fa-shopping-cart"></i> Quản lý đơn hàng</h2>
                 </div>
-                
+
                 <div class="orders-table-container">
                     <table class="orders-table">
                         <thead>
@@ -206,7 +211,7 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <div class="stat-cards-row">
                     <div class="stat-card-mini">
                         <div class="stat-icon-mini">
@@ -227,7 +232,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="accounts-table-container">
                     <table class="accounts-table">
                         <thead>
@@ -252,7 +257,7 @@
                 <div class="section-header">
                     <h2><i class="fas fa-cog"></i> Cài đặt hệ thống</h2>
                 </div>
-                
+
                 <div class="settings-grid">
                     <div class="settings-card">
                         <h3><i class="fas fa-credit-card"></i> Cấu hình Sepay</h3>
@@ -266,7 +271,7 @@
                             </button>
                         </div>
                     </div>
-                    
+
                     <div class="settings-card">
                         <h3><i class="fas fa-paper-plane"></i> Cấu hình Telegram</h3>
                         <p>Bot Token và Chat ID được cấu hình trong file <code>config.js</code></p>
@@ -274,7 +279,7 @@
                             <i class="fas fa-test"></i> Test Telegram
                         </button>
                     </div>
-                    
+
                     <div class="settings-card">
                         <h3><i class="fas fa-database"></i> Cấu hình Database</h3>
                         <p>MongoDB Atlas connection string được cấu hình trong file <code>config.js</code></p>
@@ -282,7 +287,7 @@
                             <i class="fas fa-test"></i> Test Database
                         </button>
                     </div>
-                    
+
                 </div>
             </div>
 
@@ -298,7 +303,8 @@
                 <div id="postsManager" style="margin-top: 1.5rem;">
                     <div id="postsList" style="margin-bottom: 2rem;"></div>
 
-                    <div id="postFormContainer" style="display: none; background: #fff; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <div id="postFormContainer"
+                        style="display: none; background: #fff; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0;">
                         <h3 id="postFormTitle" style="margin-top: 0; margin-bottom: 1.5rem;">➕ Thêm Bài Viết Mới</h3>
                         <form id="postForm">
                             <div class="form-group">
@@ -320,7 +326,8 @@
                             </div>
                             <div class="form-group">
                                 <label>Nội dung (HTML)</label>
-                                <textarea id="postContent" class="form-textarea" rows="8" placeholder="Bạn có thể dán HTML hoặc text ở đây"></textarea>
+                                <textarea id="postContent" class="form-textarea" rows="8"
+                                    placeholder="Bạn có thể dán HTML hoặc text ở đây"></textarea>
                             </div>
                             <div style="display:flex; gap:1rem;">
                                 <button class="btn btn-primary" type="submit">Lưu bài viết</button>
@@ -334,17 +341,21 @@
     </div>
 
     <!-- Product Modal -->
-    <div id="productModal" class="modal" onclick="if(event.target.id === 'productModal') { document.getElementById('productModal').style.display='none'; document.getElementById('productModal').classList.remove('show', 'active'); }">
+    <div id="productModal" class="modal"
+        onclick="if(event.target.id === 'productModal') { document.getElementById('productModal').style.display='none'; document.getElementById('productModal').classList.remove('show', 'active'); }">
         <div class="modal-content">
-            <span class="close-modal" onclick="document.getElementById('productModal').style.display='none'; document.getElementById('productModal').classList.remove('show', 'active'); return false;">×</span>
+            <span class="close-modal"
+                onclick="document.getElementById('productModal').style.display='none'; document.getElementById('productModal').classList.remove('show', 'active'); return false;">×</span>
             <div id="modalBody"></div>
         </div>
     </div>
 
     <!-- Add Account Modal -->
-    <div id="addAccountModal" class="modal" onclick="if(event.target.id === 'addAccountModal') { this.style.display='none'; this.classList.remove('show'); this.classList.remove('active'); }">
+    <div id="addAccountModal" class="modal"
+        onclick="if(event.target.id === 'addAccountModal') { this.style.display='none'; this.classList.remove('show'); this.classList.remove('active'); }">
         <div class="modal-content" style="max-width: 700px;">
-            <span class="close-modal" onclick="var m=document.getElementById('addAccountModal'); m.style.display='none'; m.classList.remove('show'); m.classList.remove('active'); return false;">×</span>
+            <span class="close-modal"
+                onclick="var m=document.getElementById('addAccountModal'); m.style.display='none'; m.classList.remove('show'); m.classList.remove('active'); return false;">×</span>
             <div id="addAccountModalBody">
                 <h2><i class="fas fa-plus-circle"></i> Thêm Tài Khoản Vào Kho</h2>
                 <form id="addAccountForm" onsubmit="submitAddAccount(event)">
@@ -372,7 +383,9 @@
                         <button type="submit" class="btn btn-primary" style="flex:1;">
                             <i class="fas fa-save"></i> Lưu tài khoản
                         </button>
-                        <button type="button" class="btn btn-secondary" onclick="var m=document.getElementById('addAccountModal'); m.style.display='none'; m.classList.remove('show'); m.classList.remove('active'); document.getElementById('addAccountForm').reset(); return false;" style="flex:1;">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="var m=document.getElementById('addAccountModal'); m.style.display='none'; m.classList.remove('show'); m.classList.remove('active'); document.getElementById('addAccountForm').reset(); return false;"
+                            style="flex:1;">
                             <i class="fas fa-times"></i> Hủy
                         </button>
                     </div>
@@ -388,69 +401,69 @@
     <script src="admin-script.js?v=20241227"></script>
     <script src="admin-posts.js?v=20250106-2"></script>
     <script>
-    // QUẢN LÝ KHO TÀI KHOẢN - SIÊU ĐƠN GIẢN
-    let currentAccounts = [];
-    // allProducts is declared in admin-products.js
+        // QUẢN LÝ KHO TÀI KHOẢN - SIÊU ĐƠN GIẢN
+        let currentAccounts = [];
+        // allProducts is declared in admin-products.js
 
-    // Load all accounts from all products
-    function loadAllAccounts() {
-        fetch('/api/products')
-            .then(r => r.json())
-            .then(data => {
-                if (data.success && data.products) {
-                    allProducts = data.products;
-                    // Load accounts for each product
-                    const promises = data.products.map(product => 
-                        fetch(`/api/products/${product.id}/accounts`, {
-                            headers: { 'Authorization': 'Bearer ' + localStorage.getItem('adminToken') }
-                        }).then(r => r.json())
-                    );
-                    
-                    return Promise.all(promises);
-                }
-            })
-            .then(results => {
-                currentAccounts = [];
-                results.forEach((result, index) => {
-                    if (result.success && result.accounts) {
-                        result.accounts.forEach(acc => {
-                            currentAccounts.push({
-                                ...acc,
-                                productName: allProducts[index].name
-                            });
-                        });
+        // Load all accounts from all products
+        function loadAllAccounts() {
+            fetch('/api/products')
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success && data.products) {
+                        allProducts = data.products;
+                        // Load accounts for each product
+                        const promises = data.products.map(product =>
+                            fetch(`/api/products/${product.id}/accounts`, {
+                                headers: { 'Authorization': 'Bearer ' + localStorage.getItem('adminToken') }
+                            }).then(r => r.json())
+                        );
+
+                        return Promise.all(promises);
                     }
+                })
+                .then(results => {
+                    currentAccounts = [];
+                    results.forEach((result, index) => {
+                        if (result.success && result.accounts) {
+                            result.accounts.forEach(acc => {
+                                currentAccounts.push({
+                                    ...acc,
+                                    productName: allProducts[index].name
+                                });
+                            });
+                        }
+                    });
+
+                    updateStockStats();
+                    renderAccountsTable();
+                })
+                .catch(err => {
+                    console.error('Lỗi tải accounts:', err);
+                    showNotification('Lỗi tải danh sách tài khoản', 'error');
                 });
-                
-                updateStockStats();
-                renderAccountsTable();
-            })
-            .catch(err => {
-                console.error('Lỗi tải accounts:', err);
-                showNotification('Lỗi tải danh sách tài khoản', 'error');
-            });
-    }
-
-    // Update stock statistics
-    function updateStockStats() {
-        const productCount = new Set(currentAccounts.map(acc => acc.productId)).size;
-        const totalAccounts = currentAccounts.length;
-        
-        document.getElementById('totalStockProducts').textContent = productCount;
-        document.getElementById('totalStockAccounts').textContent = totalAccounts;
-    }
-
-    // Render accounts table
-    function renderAccountsTable() {
-        const tbody = document.getElementById('accountsTableBody');
-        if (!tbody) return;
-        
-        if (currentAccounts.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem; color: #666;">Chưa có tài khoản nào trong kho</td></tr>';
-            return;
         }
-        
-        tbody.innerHTML = currentAccounts.map(acc => `
+
+        // Update stock statistics
+        function updateStockStats() {
+            const productCount = new Set(currentAccounts.map(acc => acc.productId)).size;
+            const totalAccounts = currentAccounts.length;
+
+            document.getElementById('totalStockProducts').textContent = productCount;
+            document.getElementById('totalStockAccounts').textContent = totalAccounts;
+        }
+
+        // Render accounts table
+        function renderAccountsTable() {
+            const tbody = document.getElementById('accountsTableBody');
+            if (!tbody) return;
+
+            if (currentAccounts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem; color: #666;">Chưa có tài khoản nào trong kho</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = currentAccounts.map(acc => `
             <tr>
                 <td>${acc.productName}</td>
                 <td>${acc.variantName || 'N/A'}</td>
@@ -468,141 +481,141 @@
                 </td>
             </tr>
         `).join('');
-    }
-
-    // Open add account modal
-    function openAddAccountModal() {
-        // Load products for dropdown
-        fetch('/api/products')
-            .then(r => r.json())
-            .then(data => {
-                if (data.success && data.products) {
-                    const select = document.getElementById('addAccountProduct');
-                    select.innerHTML = '<option value="">Chọn sản phẩm</option>' +
-                        data.products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-                }
-            });
-        
-        const modal = document.getElementById('addAccountModal');
-        modal.style.display = 'flex';
-        modal.classList.add('show');
-        document.getElementById('addAccountModal').classList.add('active');
-    }
-
-    // Close add account modal
-    function closeAddAccountModal() {
-        document.getElementById('addAccountModal').style.display = 'none';
-        document.getElementById('addAccountModal').classList.remove('active');
-        document.getElementById('addAccountForm').reset();
-        document.getElementById('variantSelectGroup').style.display = 'none';
-    }
-
-    // Load variants for selected product
-    function loadVariantsForAdd() {
-        const productId = document.getElementById('addAccountProduct').value;
-        const variantGroup = document.getElementById('variantSelectGroup');
-        const variantSelect = document.getElementById('addAccountVariant');
-        
-        if (!productId) {
-            variantGroup.style.display = 'none';
-            return;
         }
-        
-        const product = allProducts.find(p => p.id === productId);
-        if (product && product.variants && product.variants.length > 0) {
-            variantSelect.innerHTML = '<option value="">Chọn gói</option>' +
-                product.variants.map((v, i) => `<option value="${i}">${i + 1} - ${v.name}</option>`).join('');
-            variantGroup.style.display = 'block';
-        } else {
-            variantGroup.style.display = 'none';
-        }
-    }
 
-    // Submit add account
-    function submitAddAccount(event) {
-        event.preventDefault();
-        
-        const productId = document.getElementById('addAccountProduct').value;
-        const variantIndex = document.getElementById('addAccountVariant').value;
-        const username = document.getElementById('addAccountUsername').value;
-        const password = document.getElementById('addAccountPassword').value;
-        
-        if (!productId || !variantIndex || !username || !password) {
-            showNotification('Vui lòng điền đầy đủ thông tin', 'error');
-            return;
+        // Open add account modal
+        function openAddAccountModal() {
+            // Load products for dropdown
+            fetch('/api/products')
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success && data.products) {
+                        const select = document.getElementById('addAccountProduct');
+                        select.innerHTML = '<option value="">Chọn sản phẩm</option>' +
+                            data.products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                    }
+                });
+
+            const modal = document.getElementById('addAccountModal');
+            modal.style.display = 'flex';
+            modal.classList.add('show');
+            document.getElementById('addAccountModal').classList.add('active');
         }
-        
-        const product = allProducts.find(p => p.id === productId);
-        const variantName = product && product.variants && product.variants.length > 0 
-            ? product.variants[variantIndex].name 
-            : 'default';
-        
-        // Backend expects 'accounts' as an array
-        const accountData = {
-            variantName: variantName,
-            accounts: [{
-                username: username,
-                password: password
-            }]
-        };
-        
-        fetch(`/api/products/${productId}/stock`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + localStorage.getItem('adminToken')
-            },
-            body: JSON.stringify(accountData)
-        })
-        .then(r => r.json())
-        .then(data => {
-            if (data.success) {
-                showNotification('Đã thêm tài khoản vào kho', 'success');
-                closeAddAccountModal();
-                loadAllAccounts();
-            } else {
-                showNotification('Lỗi: ' + data.error, 'error');
+
+        // Close add account modal
+        function closeAddAccountModal() {
+            document.getElementById('addAccountModal').style.display = 'none';
+            document.getElementById('addAccountModal').classList.remove('active');
+            document.getElementById('addAccountForm').reset();
+            document.getElementById('variantSelectGroup').style.display = 'none';
+        }
+
+        // Load variants for selected product
+        function loadVariantsForAdd() {
+            const productId = document.getElementById('addAccountProduct').value;
+            const variantGroup = document.getElementById('variantSelectGroup');
+            const variantSelect = document.getElementById('addAccountVariant');
+
+            if (!productId) {
+                variantGroup.style.display = 'none';
+                return;
             }
-        })
-        .catch(err => {
-            console.error('Lỗi thêm tài khoản:', err);
-            showNotification('Không thể thêm tài khoản', 'error');
-        });
-    }
 
-    // Delete account
-    function deleteAccount(productId, accountId, username) {
-        if (!confirm(`Xóa tài khoản "${username}"?`)) return;
-        
-        fetch(`/api/products/${productId}/accounts/${accountId}`, {
-            method: 'DELETE',
-            headers: { 'Authorization': 'Bearer ' + localStorage.getItem('adminToken') }
-        })
-        .then(r => r.json())
-        .then(data => {
-            if (data.success) {
-                showNotification('Đã xóa tài khoản', 'success');
-                loadAllAccounts();
+            const product = allProducts.find(p => p.id === productId);
+            if (product && product.variants && product.variants.length > 0) {
+                variantSelect.innerHTML = '<option value="">Chọn gói</option>' +
+                    product.variants.map((v, i) => `<option value="${i}">${i + 1} - ${v.name}</option>`).join('');
+                variantGroup.style.display = 'block';
             } else {
-                showNotification('Lỗi: ' + data.error, 'error');
+                variantGroup.style.display = 'none';
             }
-        })
-        .catch(err => {
-            console.error('Lỗi xóa tài khoản:', err);
-            showNotification('Không thể xóa tài khoản', 'error');
-        });
-    }
-
-    // Initialize when page loads
-    document.addEventListener('DOMContentLoaded', function() {
-        // Load accounts when accounts tab is shown
-        const accountsTab = document.querySelector('[data-page="accounts"]');
-        if (accountsTab) {
-            accountsTab.addEventListener('click', loadAllAccounts);
         }
 
-        // Mobile menu toggle is handled in admin-script.js
-    });
+        // Submit add account
+        function submitAddAccount(event) {
+            event.preventDefault();
+
+            const productId = document.getElementById('addAccountProduct').value;
+            const variantIndex = document.getElementById('addAccountVariant').value;
+            const username = document.getElementById('addAccountUsername').value;
+            const password = document.getElementById('addAccountPassword').value;
+
+            if (!productId || !variantIndex || !username || !password) {
+                showNotification('Vui lòng điền đầy đủ thông tin', 'error');
+                return;
+            }
+
+            const product = allProducts.find(p => p.id === productId);
+            const variantName = product && product.variants && product.variants.length > 0
+                ? product.variants[variantIndex].name
+                : 'default';
+
+            // Backend expects 'accounts' as an array
+            const accountData = {
+                variantName: variantName,
+                accounts: [{
+                    username: username,
+                    password: password
+                }]
+            };
+
+            fetch(`/api/products/${productId}/stock`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + localStorage.getItem('adminToken')
+                },
+                body: JSON.stringify(accountData)
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification('Đã thêm tài khoản vào kho', 'success');
+                        closeAddAccountModal();
+                        loadAllAccounts();
+                    } else {
+                        showNotification('Lỗi: ' + data.error, 'error');
+                    }
+                })
+                .catch(err => {
+                    console.error('Lỗi thêm tài khoản:', err);
+                    showNotification('Không thể thêm tài khoản', 'error');
+                });
+        }
+
+        // Delete account
+        function deleteAccount(productId, accountId, username) {
+            if (!confirm(`Xóa tài khoản "${username}"?`)) return;
+
+            fetch(`/api/products/${productId}/accounts/${accountId}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': 'Bearer ' + localStorage.getItem('adminToken') }
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification('Đã xóa tài khoản', 'success');
+                        loadAllAccounts();
+                    } else {
+                        showNotification('Lỗi: ' + data.error, 'error');
+                    }
+                })
+                .catch(err => {
+                    console.error('Lỗi xóa tài khoản:', err);
+                    showNotification('Không thể xóa tài khoản', 'error');
+                });
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            // Load accounts when accounts tab is shown
+            const accountsTab = document.querySelector('[data-page="accounts"]');
+            if (accountsTab) {
+                accountsTab.addEventListener('click', loadAllAccounts);
+            }
+
+            // Mobile menu toggle is handled in admin-script.js
+        });
     </script>
 
     <!-- Image Editor Modal -->
@@ -612,7 +625,7 @@
                 <h2><i class="fas fa-crop"></i> Cắt ảnh sản phẩm</h2>
                 <button class="modal-close" onclick="closeImageEditor()">&times;</button>
             </div>
-            
+
             <div class="fit-frame-container">
                 <div class="crop-frame-container">
                     <div class="crop-frame" id="cropFrame">
@@ -626,7 +639,7 @@
                         <p><i class="fas fa-search-plus"></i> Zoom bằng chuột hoặc pinch</p>
                     </div>
                 </div>
-                
+
                 <div class="crop-controls">
                     <div class="zoom-controls">
                         <h4><i class="fas fa-search"></i> Zoom</h4>
@@ -634,8 +647,8 @@
                             <button class="zoom-btn" onclick="zoomOut()">
                                 <i class="fas fa-minus"></i>
                             </button>
-                            <input type="range" id="zoomSlider" min="0.5" max="3" step="0.1" value="1" 
-                                   oninput="setZoom(this.value)">
+                            <input type="range" id="zoomSlider" min="0.5" max="3" step="0.1" value="1"
+                                oninput="setZoom(this.value)">
                             <button class="zoom-btn" onclick="zoomIn()">
                                 <i class="fas fa-plus"></i>
                             </button>
@@ -644,7 +657,7 @@
                             <span id="zoomPercent">100%</span>
                         </div>
                     </div>
-                    
+
                     <div class="crop-actions">
                         <button class="btn btn-secondary" onclick="resetImage()">
                             <i class="fas fa-undo"></i> Reset
@@ -654,7 +667,7 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <div class="crop-preview">
                     <h4><i class="fas fa-eye"></i> Xem trước</h4>
                     <div class="preview-container">
@@ -669,7 +682,7 @@
                     </button>
                 </div>
             </div>
-            
+
             <div class="modal-footer">
                 <button class="btn btn-secondary" onclick="closeImageEditor()">
                     <i class="fas fa-times"></i> Hủy
@@ -681,4 +694,5 @@
         </div>
     </div>
 </body>
+
 </html>
