@@ -346,7 +346,7 @@ function showProductDetails(productId) {
             <h2 style="color: var(--dark-color); margin-bottom: 0.5rem; font-size: 1.1rem;">${product.name}</h2>
             
             ${product.description ? `
-                <div style="color: var(--text-color); font-size: 0.85rem; text-align: left; background: #f8fafc; padding: 0.5rem; border-radius: 6px; margin: 0 auto; max-width: 90%;">
+                <div style="color: #334155; font-size: 0.85rem; text-align: left; background: #f8fafc; padding: 0.5rem; border-radius: 6px; margin: 0 auto; max-width: 90%;">
                     ${product.description.split('\n').filter(line => line.trim()).length > 0
                 ? product.description.split('\n').filter(line => line.trim()).map(line =>
                     `<div style="margin-bottom: 0.25rem; display: flex; align-items: flex-start; gap: 0.4rem;">
