@@ -584,9 +584,14 @@ function removeFromCart(cartItemKey) {
 }
 
 // Toggle Cart
+// Toggle Cart
 function toggleCart() {
     const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
     cartSidebar.classList.toggle('active');
+    if (cartOverlay) {
+        cartOverlay.classList.toggle('active');
+    }
 }
 
 // Update Cart UI
